@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>RULEBOOK — Наказания ТГЧ</title>
+<style>
+:root{--bg:#101014;--card:#191a21;--card2:#20232d;--line:#343744;--white:#f4f4f7;--muted:#a9abb8;--blue:#8bbcff;--amber:#ffd27a;--orange:#ffad7a;--red:#ff7f8e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 Inter,system-ui,Arial,sans-serif}
+header{padding:42px 18px 30px;text-align:center;background:#151720;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:4px;color:var(--blue);font-weight:800}
+h1{font-size:clamp(29px,6vw,46px);margin:8px 0 3px;letter-spacing:1px}
+header p{margin:0;color:var(--muted)}
+main{max-width:860px;margin:auto;padding:28px 16px 55px}
+nav{display:flex;gap:10px;margin-bottom:24px}
+nav button{flex:1;padding:15px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--card2);color:var(--white);border-color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+.panel{display:none}.panel.active{display:block}
+.panel h2{font-size:25px;margin:0 0 4px}.lead{color:var(--muted);margin:0 0 18px}
+.count{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:20px;margin-bottom:12px}
+.entries{display:grid;gap:9px}
+.entry{display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.entry strong{display:block;font-size:15px}.entry small{display:block;color:var(--muted);margin-top:3px}
+.duration{font-weight:800;white-space:nowrap;padding:6px 10px;border-radius:7px;background:#282b35;color:var(--blue);font-size:14px}
+.mute .duration{color:var(--amber);background:#342c1d}.warn .duration{color:var(--orange);background:#38271f}.ban .duration{color:var(--red);background:#382129}
+.note{margin-top:17px;padding:16px;background:#171a23;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;color:var(--muted)}
+.note b{color:var(--white)}
+footer{text-align:center;color:#777d8e;border-top:1px solid var(--line);padding:20px 12px;font-size:13px}
+@media(max-width:520px){nav{gap:6px}nav button{font-size:13px;padding:13px 4px}.entry{padding:12px;gap:8px}.duration{font-size:12px;padding:6px 7px}.entry strong{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">TELEGRAM CHAT</div>
+ <h1>RULEBOOK</h1>
+ <p>Правила наказаний · ТГЧ</p>
+</header>
+<main>
+ <nav aria-label="Разделы наказаний">
+  <button type="button" aria-pressed="true" data-section="mutes">МУТЫ</button>
+  <button type="button" aria-pressed="false" data-section="warns">ВАРНЫ</button>
+  <button type="button" aria-pressed="false" data-section="bans">БАНЫ</button>
+ </nav>
+
+ <section id="mutes" class="panel mute active">
+  <span class="count">РАЗДЕЛ 01</span>
+  <h2>Муты</h2>
+  <p class="lead">Временное ограничение возможности писать в чате.</p>
+  <div class="entries">
+   <div class="entry"><div><strong>Небольшой спам</strong><small>Несколько повторяющихся сообщений</small></div><span class="duration">10 минут</span></div>
+   <div class="entry"><div><strong>Чрезмерный капс</strong><small>Сообщения целиком заглавными буквами</small></div><span class="duration">10 минут</span></div>
+   <div class="entry"><div><strong>Флуд стикерами или GIF</strong><small>Много медиа подряд без необходимости</small></div><span class="duration">20 минут</span></div>
+   <div class="entry"><div><strong>Повторный спам</strong><small>Спам после замечания модератора</small></div><span class="duration">30 минут</span></div>
+   <div class="entry"><div><strong>Провокации</strong><small>Намеренное раздражение участников</small></div><span class="duration">30 минут</span></div>
+   <div class="entry"><div><strong>Флуд сообщениями</strong><small>Поток сообщений, мешающий общению</small></div><span class="duration">1 час</span></div>
+   <div class="entry"><div><strong>Оскорбление участника</strong><small>Грубые личные выпады без угроз</small></div><span class="duration">1 час</span></div>
+   <div class="entry"><div><strong>Реклама без разрешения</strong><small>Рекламные сообщения или приглашения</small></div><span class="duration">2 часа</span></div>
+   <div class="entry"><div><strong>Повторное нарушение после мута</strong><small>Возврат к нарушению после ограничения</small></div><span class="duration">3 часа</span></div>
+  </div>
+ </section>
+
+ <section id="warns" class="panel warn">
+  <span class="count">РАЗДЕЛ 02</span>
+  <h2>Варны</h2>
+  <p class="lead">Официальные предупреждения за нарушение правил чата.</p>
+  <div class="entries">
+   <div class="entry"><div><strong>Повторные оскорбления</strong><small>Грубость продолжается после замечания</small></div><span class="duration">1 варн</span></div>
+   <div class="entry"><div><strong>Провокация конфликтов</strong><small>Намеренное разжигание ссор</small></div><span class="duration">1 варн</span></div>
+   <div class="entry"><div><strong>Повторная реклама</strong><small>Реклама после предупреждения</small></div><span class="duration">1 варн</span></div>
+   <div class="entry"><div><strong>Игнорирование замечаний</strong><small>Систематическое невыполнение требований модерации</small></div><span class="duration">1 варн</span></div>
+   <div class="entry"><div><strong>Неоднократные нарушения</strong><small>Регулярное несоблюдение правил ТГЧ</small></div><span class="duration">1 варн</span></div>
+   <div class="entry"><div><strong>Попытка обхода ограничений</strong><small>Уход от назначенного наказания</small></div><span class="duration">1–2 варна</span></div>
+  </div>
+  <div class="note"><b>Накопление варнов:</b><br>1 варн — предупреждение.<br>2 варна — мут на 6 часов.<br>3 варна — бан на 24 часа.<br>4 варна — бан на 3 дня.<br>5 варнов — бан на 7 дней.</div>
+ </section>
+
+ <section id="bans" class="panel ban">
+  <span class="count">РАЗДЕЛ 03</span>
+  <h2>Баны</h2>
+  <p class="lead">Временное или постоянное ограничение доступа к чату.</p>
+  <div class="entries">
+   <div class="entry"><div><strong>Систематический спам</strong><small>Многократный спам после предыдущих наказаний</small></div><span class="duration">1 день</span></div>
+   <div class="entry"><div><strong>Массовая реклама</strong><small>Многократная рассылка рекламы в чате</small></div><span class="duration">3 дня</span></div>
+   <div class="entry"><div><strong>Травля участников</strong><small>Целенаправленное преследование или унижение</small></div><span class="duration">3–7 дней</span></div>
+   <div class="entry"><div><strong>Угрозы участникам</strong><small>Запугивание и угрозы другим людям</small></div><span class="duration">7 дней</span></div>
+   <div class="entry"><div><strong>Обход предыдущего бана</strong><small>Возвращение для продолжения нарушений</small></div><span class="duration">7 дней</span></div>
+   <div class="entry"><div><strong>Серьёзные повторные нарушения</strong><small>Систематическое нарушение после наказаний</small></div><span class="duration">7–30 дней</span></div>
+   <div class="entry"><div><strong>Мошенничество</strong><small>Обман участников с целью получить деньги или доступ</small></div><span class="duration">Навсегда</span></div>
+   <div class="entry"><div><strong>Распространение личных данных</strong><small>Публикация чужих личных данных без согласия</small></div><span class="duration">Навсегда</span></div>
+  </div>
+ </section>
+
+ <div class="note"><b>Общее правило:</b> администрация сообщает причину наказания. При повторных нарушениях срок может быть увеличен. За особо серьёзное нарушение бан может быть выдан сразу. Сроки — внутренний регламент ТГЧ; спорные случаи рассматриваются индивидуально.</div>
+</main>
+<footer>RULEBOOK · Только муты, варны и баны</footer>
+<script>
+const buttons=document.querySelectorAll('[data-section]');
+const sections=document.querySelectorAll('.panel');
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ sections.forEach(section=>section.classList.toggle('active',section.id===button.dataset.section));
+}));
+</script>
+</body>
+</html>
