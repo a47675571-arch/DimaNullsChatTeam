@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>Dima rules</title>
+<style>
+:root{--bg:#080d20;--panel:#111a35;--panel2:#172448;--line:#263967;--blue:#58a6ff;--cyan:#62e6ff;--text:#edf4ff;--muted:#a9b9d8;--red:#ff6b85;--green:#63e6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#142b59 0,transparent 35%),linear-gradient(145deg,#070b19,#0b1530 60%,#080d20);color:var(--text);font:15px/1.6 Arial,sans-serif;min-height:100vh}
+header{padding:25px 18px 18px;text-align:center;border-bottom:1px solid var(--line);background:#09122bd9}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:white;text-shadow:0 0 16px #299bff}.logo span{color:var(--cyan)}
+header p{margin:5px 0;color:var(--muted)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:0;background:#080e22ed;z-index:5;border-bottom:1px solid var(--line)}
+nav button,.btn{border:1px solid #31518b;background:#14264b;color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;white-space:nowrap;font-weight:700}
+nav button.active,nav button:hover,.btn.primary{background:linear-gradient(120deg,#176bd5,#287fca);border-color:#65caff;box-shadow:0 0 15px #168cff55}
+main{max-width:1050px;margin:auto;padding:20px 14px 60px}.page{display:none}.page.active{display:block}
+.hero,.card{background:linear-gradient(145deg,#121f40,#0e1831);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:0 10px 30px #0003}
+.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 8px}.hero p,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:15px 0}.stat{padding:15px;border-radius:14px;background:#14264b;border:1px solid #294577}.stat b{display:block;font-size:25px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}.card h2,.card h3{margin-top:0}.card h3{color:var(--cyan)}
+ul{padding-left:22px}li{margin:6px 0}.tag{display:inline-block;padding:3px 9px;border-radius:20px;background:#193b68;color:#9beaff;font-size:12px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #345184;border-radius:10px;background:#09152f;color:white;margin:5px 0 12px;font:inherit}
+textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;min-width:520px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan)}
+.tablewrap{overflow-x:auto}.result{padding:12px;border-radius:12px;background:#102b3b;border:1px solid #267c88;margin-top:10px}
+.notice{border-left:3px solid var(--blue);padding:10px 13px;background:#14264b;border-radius:8px;color:var(--muted)}
+.search{max-width:520px;margin:15px auto}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#8396bb;padding:25px}
+@media(max-width:600px){header{padding-top:18px}.logo{font-size:25px}main{padding:14px 10px 40px}.hero,.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♛ DIMA <span>RULES</span></div><p>Многофункциональный справочник правил Telegram-чата</p></header>
+<nav id="nav">
+<button class="active" data-page="home">Главная</button><button data-page="members">Участники</button><button data-page="mods">Модераторы</button><button data-page="admins">Админы</button><button data-page="vice">Вице</button><button data-page="forms">Анкеты</button><button data-page="appeals">Апелляции</button><button data-page="penalties">Наказания</button><button data-page="tools">Калькуляторы</button><button data-page="rating">Оценка</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><span class="tag">ОФИЦИАЛЬНЫЙ РАЗДЕЛ</span><h1>Добро пожаловать в Dima rules</h1><p>Здесь собраны правила чата, обязанности администрации, порядок подачи анкет и апелляций, а также полезные инструменты.</p><div class="search"><input id="search" placeholder="Поиск по разделам и правилам…"></div><button class="btn primary" onclick="showPage('members')">Открыть правила</button></div>
+<div class="stats"><div class="stat"><b>4</b>категории ролей</div><div class="stat"><b>2</b>калькулятора</div><div class="stat"><b>24/7</b>соблюдение правил</div></div>
+<div class="grid">
+<div class="card"><h3>Участникам</h3><p>Общение, запреты и ответственность.</p><button class="btn" onclick="showPage('members')">Перейти</button></div>
+<div class="card"><h3>Администрации</h3><p>Обязанности, активность и снятие с должности.</p><button class="btn" onclick="showPage('mods')">Перейти</button></div>
+<div class="card"><h3>Анкеты и апелляции</h3><p>Порядок подачи и рассмотрения заявок.</p><button class="btn" onclick="showPage('forms')">Перейти</button></div>
+<div class="card"><h3>Инструменты</h3><p>Расчёт срока наказания и оценка работы.</p><button class="btn" onclick="showPage('tools')">Перейти</button></div>
+</div></section>
+
+<section id="members" class="page"><div class="hero"><h1>Правила участников</h1><p>Основные требования ко всем участникам Telegram-чата.</p></div><div class="card"><h2>1. Общение</h2><ul><li>Уважайте участников и администрацию.</li><li>Запрещены оскорбления, травля, угрозы и провокации.</li><li>Не допускаются спам, флуд, массовые сообщения и реклама без разрешения.</li><li>Не публикуйте личные данные других людей без согласия.</li><li>Не отправляйте вредоносные ссылки и подозрительные файлы.</li></ul></div><div class="card"><h2>2. Контент и порядок</h2><ul><li>Соблюдайте тематику чата и указания администрации.</li><li>Не выдавайте себя за администратора или другого участника.</li><li>Не обходите ограничения через дополнительные аккаунты.</li><li>Спорные ситуации решайте спокойно через администрацию.</li></ul></div><div class="card"><h2>3. Ответственность</h2><p>За нарушения могут применяться предупреждение, мут, временное ограничение доступа или удаление из чата. Мера зависит от тяжести и повторности нарушения.</p></div></section>
+
+<section id="mods" class="page"><div class="hero"><h1>Правила модераторов</h1><p>Модератор поддерживает порядок и действует беспристрастно.</p></div><div class="card"><h2>Обязанности</h2><ul><li>Следить за соблюдением правил и помогать участникам.</li><li>Проверять жалобы и передавать сложные случаи старшей администрации.</li><li>Выдавать наказания только при наличии основания.</li><li>Не разглашать внутреннюю информацию и данные участников.</li><li>Соблюдать субординацию и фиксировать важные решения.</li></ul></div><div class="card"><h2>За что могут снять</h2><ul><li>Злоупотребление полномочиями или необоснованные наказания.</li><li>Неактивность без предупреждения.</li><li>Грубое нарушение правил, конфликты и предвзятость.</li><li>Разглашение конфиденциальной информации.</li></ul><h3>Возвращение</h3><p>Повторное назначение возможно после рассмотрения заявки руководством. Автоматического восстановления должности нет.</p></div></section>
+
+<section id="admins" class="page"><div class="hero"><h1>Правила администраторов</h1><p>Администратор отвечает за работу чата и команды.</p></div><div class="card"><h2>Обязанности</h2><ul><li>Координировать модераторов и контролировать качество их работы.</li><li>Рассматривать сложные жалобы, апелляции и спорные решения.</li><li>Следить за безопасностью и актуальностью правил.</li><li>Принимать решения объективно, объяснять причины серьёзных мер.</li><li>Не использовать права в личных целях.</li></ul></div><div class="card"><h2>Снятие и восстановление</h2><p>Основания: злоупотребление правами, систематическая неактивность, нарушение доверия или правил. Восстановление возможно по решению руководства после повторной оценки.</p></div></section>
+
+<section id="vice" class="page"><div class="hero"><h1>Правила вице-администраторов</h1><p>Вице помогает руководителю и может выполнять делегированные задачи.</p></div><div class="card"><h2>Полномочия и обязанности</h2><ul><li>Координировать команду в пределах предоставленных полномочий.</li><li>Помогать с проверкой анкет, жалоб и апелляций.</li><li>Контролировать соблюдение правил и отчётность.</li><li>Не менять ключевые правила и состав руководства единолично.</li><li>Передавать руководителю информацию о серьёзных инцидентах.</li></ul></div><div class="card"><h2>Снятие / возврат</h2><p>Вице может быть снят за злоупотребление полномочиями, бездействие или нарушение доверия. Возврат рассматривается руководством индивидуально.</p></div></section>
+
+<section id="forms" class="page"><div class="hero"><h1>Анкеты</h1><p>Форма для внутреннего учёта заявок. Данные сохраняются только в этом браузере.</p></div><div class="card"><h2>Создать анкету</h2><label>Имя / ник</label><input id="fName" placeholder="Ваш ник"><label>Желаемая должность</label><select id="fRole"><option>Модератор</option><option>Администратор</option><option>Вице-администратор</option></select><label>Опыт и активность</label><textarea id="fInfo" placeholder="Расскажите о своём опыте и доступности"></textarea><button class="btn primary" onclick="addForm()">Сохранить анкету</button><div id="formsList"></div></div><div class="notice">Отправка анкеты на сервер или в Telegram не выполняется: для этого потребуется отдельный бот или сервер.</div></section>
+
+<section id="appeals" class="page"><div class="hero"><h1>Апелляции</h1><p>Если вы не согласны с наказанием, можно запросить пересмотр.</p></div><div class="card"><h2>Как подать апелляцию</h2><ol><li>Укажите свой ник и ссылку на сообщение или решение, если она есть.</li><li>Опишите ситуацию спокойно и по существу.</li><li>Приложите доказательства, если они доступны.</li><li>Дождитесь ответа администрации и не дублируйте заявку.</li></ol><label>Ваш ник</label><input id="aName" placeholder="Ник"><label>Причина обращения</label><textarea id="aReason" placeholder="Почему просите пересмотреть решение?"></textarea><button class="btn primary" onclick="makeAppeal()">Сформировать текст</button><textarea id="aOutput" placeholder="Здесь появится готовый текст" readonly></textarea><button class="btn" onclick="copyText('aOutput')">Скопировать</button></div></section>
+
+<section id="penalties" class="page"><div class="hero"><h1>Таблица наказаний</h1><p>Примерная шкала. Администрация учитывает контекст и тяжесть нарушения.</p></div><div class="card tablewrap"><table><thead><tr><th>Нарушение</th><th>Первая мера</th><th>Повтор</th></tr></thead><tbody><tr><td>Флуд / спам</td><td>Предупреждение</td><td>Мут 1–6 часов</td></tr><tr><td>Оскорбления</td><td>Предупреждение / мут</td><td>Мут до 24 часов</td></tr><tr><td>Реклама без разрешения</td><td>Удаление сообщения</td><td>Мут / удаление</td></tr><tr><td>Провокации и травля</td><td>Предупреждение / мут</td><td>Мут или бан</td></tr><tr><td>Опасные ссылки</td><td>Удаление и проверка</td><td>Блокировка</td></tr></tbody></table></div></section>
+
+<section id="tools" class="page"><div class="hero"><h1>Калькуляторы</h1><p>Инструменты для ориентировочного расчёта.</p></div><div class="grid"><div class="card"><h2>Калькулятор наказания</h2><label>Базовый срок (минуты)</label><input type="number" id="baseTime" min="0" value="30"><label>Количество повторных нарушений</label><input type="number" id="repeat" min="0" value="0"><label>Коэффициент за повтор (например 1.5)</label><input type="number" id="factor" min="1" step=".1" value="1.5"><button class="btn primary" onclick="calcPenalty()">Рассчитать</button><div class="result" id="penaltyResult">Результат появится здесь.</div></div><div class="card"><h2>Калькулятор баллов</h2><p class="small">Оцените сотрудника по пяти критериям от 1 до 5.</p><div id="scoreInputs"></div><button class="btn primary" onclick="calcScore()">Посчитать средний балл</button><div class="result" id="scoreResult">Средний балл появится здесь.</div></div></div></section>
+
+<section id="rating" class="page"><div class="hero"><h1>Оценка администрации</h1><p>Примерные критерии для регулярной проверки работы команды.</p></div><div class="card tablewrap"><table><thead><tr><th>Критерий</th><th>Что оценивается</th></tr></thead><tbody><tr><td>Активность</td><td>Регулярное присутствие и выполнение задач</td></tr><tr><td>Проверка анкет</td><td>Своевременность и внимательность</td></tr><tr><td>Помощь участникам</td><td>Корректные ответы и поддержка</td></tr><tr><td>Работа с нарушениями</td><td>Объективность и знание правил</td></tr><tr><td>Командная работа</td><td>Связь с коллегами и отчётность</td></tr></tbody></table></div><div class="card"><h2>Шкала</h2><p>5 — отлично; 4 — хорошо; 3 — удовлетворительно; 2 — требуется улучшение; 1 — неудовлетворительно.</p></div></section>
+</main><footer>Dima rules · Версия 2.0 · Данные форм хранятся локально в браузере</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();if(!q)return;let match=pages.find(p=>p.innerText.toLowerCase().includes(q));if(match)showPage(match.id)});
+function addForm(){let n=document.getElementById('fName').value.trim(),r=document.getElementById('fRole').value,i=document.getElementById('fInfo').value.trim();if(!n||!i){alert('Заполните ник и информацию об опыте.');return}let arr=JSON.parse(localStorage.getItem('dimaForms')||'[]');arr.unshift({n,r,i,date:new Date().toLocaleString('ru-RU')});localStorage.setItem('dimaForms',JSON.stringify(arr));renderForms();document.getElementById('fName').value='';document.getElementById('fInfo').value='';}
+function renderForms(){let arr=JSON.parse(localStorage.getItem('dimaForms')||'[]');document.getElementById('formsList').innerHTML=arr.length?'<h3>Сохранённые анкеты</h3>'+arr.map(x=>`<div class="result"><b>${esc(x.n)}</b> · ${esc(x.r)}<p>${esc(x.i)}</p><small>${esc(x.date)}</small></div>`).join(''):'<p class="muted">Пока анкет нет.</p>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeAppeal(){let n=document.getElementById('aName').value.trim(),r=document.getElementById('aReason').value.trim();if(!n||!r){alert('Заполните оба поля.');return}document.getElementById('aOutput').value=`Апелляция\nНик: ${n}\nПричина: ${r}\nПрошу рассмотреть ситуацию и сообщить решение.`}
+function copyText(id){let el=document.getElementById(id);if(!el.value){alert('Сначала сформируйте текст.');return}el.select();if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(el.value).then(()=>alert('Скопировано!')).catch(()=>document.execCommand('copy'));else{document.execCommand('copy');alert('Скопировано!')}}
+function calcPenalty(){let b=Math.max(0,+document.getElementById('baseTime').value||0),r=Math.max(0,+document.getElementById('repeat').value||0),f=Math.max(1,+document.getElementById('factor').value||1);let total=Math.round(b*Math.pow(f,r));let h=Math.floor(total/60),m=total%60;document.getElementById('penaltyResult').textContent=`Итог: ${total} минут (${h} ч ${m} мин). Это ориентир, а не обязательное наказание.`}
+const criteria=['Активность','Проверка анкет','Помощь участникам','Работа с нарушениями','Командная работа'];
+document.getElementById('scoreInputs').innerHTML=criteria.map((c,i)=>`<label>${c}</label><select id="sc${i}"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3" selected>3 — нормально</option><option value="2">2 — слабо</option><option value="1">1 — плохо</option></select>`).join('');
+function calcScore(){let vals=criteria.map((_,i)=>+document.getElementById('sc'+i).value),avg=vals.reduce((a,b)=>a+b,0)/vals.length;document.getElementById('scoreResult').textContent=`Средний балл: ${avg.toFixed(2)} из 5. ${avg>=4.5?'Отличная работа':avg>=3.5?'Хороший результат':avg>=2.5?'Есть что улучшить':'Нужен план улучшения'}.`}
+renderForms();
+</script>
+</body></html>
