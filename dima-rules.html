@@ -2,121 +2,108 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071321">
-<title>Dima Rules — Правила ТГЧ</title>
+<title>Dima Rules — Мут • Варн • Бан</title>
 <style>
-:root{--bg:#06101c;--panel:#0d1d2e;--panel2:#10263a;--line:#1d3d56;--text:#eaf5ff;--muted:#9bb2c7;--blue:#36b9ff;--cyan:#65e5ff;--red:#ff6678;--yellow:#ffc857;--green:#57ddb0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#123657 0,#071321 48%,#040a12 100%);color:var(--text);font:16px/1.55 Arial,sans-serif;min-height:100vh}
-header{padding:38px 18px 25px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0d2740aa,transparent)}
-.logo{display:inline-grid;place-items:center;width:58px;height:58px;border:1px solid #3b9dd1;border-radius:17px;background:#102e48;color:var(--cyan);font-size:27px;font-weight:800;box-shadow:0 0 24px #1a9cdb44}
-h1{font-size:clamp(28px,6vw,42px);margin:13px 0 4px;letter-spacing:1px}header p{margin:0;color:var(--muted)}
-main{max-width:980px;margin:0 auto;padding:24px 16px 55px}
-.notice{padding:14px 16px;border:1px solid #245477;background:#0b2032;border-radius:14px;color:#cdeaff;margin-bottom:20px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0 22px}
-.tab{border:1px solid var(--line);border-radius:12px;padding:13px 8px;background:#0b1a2a;color:var(--muted);font-weight:700;font-size:15px;cursor:pointer}
-.tab.active{background:#123652;border-color:var(--blue);color:#fff;box-shadow:0 0 18px #25a9ed2b}
-.panel{display:none}.panel.active{display:block}
-.section-title{display:flex;align-items:center;gap:11px;margin:0 0 15px;font-size:24px}
-.dot{width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px currentColor}
-.intro{color:var(--muted);margin:0 0 17px}
-.rule-list{display:grid;gap:10px}
-.rule{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 16px;background:linear-gradient(120deg,var(--panel),#0a1826);border:1px solid var(--line);border-radius:13px}
-.rule strong{display:block}.rule small{display:block;color:var(--muted);margin-top:3px}
-.pill{white-space:nowrap;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;background:#12334a;color:var(--cyan);border:1px solid #245879}
-.mute .dot{background:var(--yellow);color:var(--yellow)}.mute .pill{background:#382c13;color:#ffd77e;border-color:#71541c}
-.warn .dot{background:#ff9e54;color:#ff9e54}.warn .pill{background:#3c251a;color:#ffb27b;border-color:#74452a}
-.ban .dot{background:var(--red);color:var(--red)}.ban .pill{background:#3a1c29;color:#ff9aa7;border-color:#713344}
-.general .dot{background:var(--blue)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:14px}
-.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted)}
-ul{padding-left:22px;margin:8px 0 0}li{margin:7px 0}
-footer{text-align:center;color:#7892a8;padding:22px 12px;border-top:1px solid var(--line);font-size:13px}
-@media(max-width:600px){.tabs{grid-template-columns:repeat(2,1fr)}.rule{align-items:flex-start;flex-direction:column;gap:8px}.pill{white-space:normal}}
+:root{--bg:#071321;--panel:#102238;--line:#24445f;--txt:#edf7ff;--muted:#a9bfd1;--blue:#43c5ff;--yellow:#ffd166;--orange:#ff9d59;--red:#ff6678}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#123654 0,#071321 55%,#040a11 100%);color:var(--txt);font:16px/1.55 Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:38px 16px 27px;border-bottom:1px solid var(--line);background:#0b1c2bbd}
+.logo{margin:auto;width:58px;height:58px;display:grid;place-items:center;border-radius:17px;border:1px solid #45baff;background:#102e48;color:#75ddff;font-weight:900;font-size:24px;box-shadow:0 0 25px #28a9ed55}
+h1{font-size:clamp(28px,6vw,42px);margin:12px 0 3px;letter-spacing:1px}header p{margin:0;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:22px 15px 48px}.note{padding:14px 16px;border:1px solid #285577;background:#0d2438;border-radius:13px;margin-bottom:20px;color:#d9efff}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.tab{padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:#0c1b2a;color:var(--muted);font-size:16px;font-weight:bold;cursor:pointer}.tab.active{color:white;background:#143a56;border-color:var(--blue);box-shadow:0 0 18px #35baff30}
+.panel{display:none}.panel.active{display:block}.heading{display:flex;align-items:center;gap:10px;margin:0 0 5px;font-size:25px}.dot{width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px currentColor}.sub{color:var(--muted);margin:0 0 17px}
+.mute .dot{background:var(--yellow);color:var(--yellow)}.warn .dot{background:var(--orange);color:var(--orange)}.ban .dot{background:var(--red);color:var(--red)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#0c1b2a;border:1px solid var(--line);border-radius:13px;overflow:hidden}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #1c354a}th{background:#122b40;color:#cfeaff;font-size:14px}td:last-child{font-weight:bold;white-space:nowrap}tr:last-child td{border-bottom:0}
+.mute td:last-child{color:var(--yellow)}.warn td:last-child{color:var(--orange)}.ban td:last-child{color:#ff8997}
+.box{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.box h3{margin:0 0 7px}.box p{margin:0;color:var(--muted)}.box ul{margin:8px 0 0;padding-left:22px}.box li{margin:6px 0}
+footer{text-align:center;color:#7892a8;border-top:1px solid var(--line);padding:20px 12px;font-size:13px}
+@media(max-width:540px){th,td{padding:11px 9px;font-size:14px}.heading{font-size:22px}.tab{font-size:14px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">DR</div>
-  <h1>DIMA RULES</h1>
-  <p>Правила Telegram-чата и система наказаний</p>
+ <div class="logo">DR</div>
+ <h1>DIMA RULES</h1>
+ <p>Правила Telegram-чата · Система наказаний</p>
 </header>
 <main>
-  <div class="notice"><strong>Важно:</strong> администрация учитывает контекст, тяжесть нарушения и историю участника. Сроки ниже — внутренняя система правил чата.</div>
-  <nav class="tabs" aria-label="Разделы правил">
-    <button class="tab active" data-tab="general">Общие правила</button>
-    <button class="tab" data-tab="mute">Мут</button>
-    <button class="tab" data-tab="warn">Варн</button>
-    <button class="tab" data-tab="ban">Бан</button>
-  </nav>
+ <div class="note"><strong>Правила ТГЧ:</strong> соблюдайте порядок, уважайте участников и выполняйте требования администрации. За повторные нарушения наказание может быть увеличено.</div>
+ <nav aria-label="Категории наказаний">
+  <button class="tab active" data-panel="mute">Мут</button>
+  <button class="tab" data-panel="warn">Варн</button>
+  <button class="tab" data-panel="ban">Бан</button>
+ </nav>
 
-  <section id="general" class="panel active general">
-    <h2 class="section-title"><span class="dot"></span>Общие правила ТГЧ</h2>
-    <p class="intro">Правила обязательны для всех участников чата.</p>
-    <div class="rule-list">
-      <div class="rule"><div><strong>1. Уважение</strong><small>Не оскорбляйте и не унижайте участников.</small></div><span class="pill">Обязательно</span></div>
-      <div class="rule"><div><strong>2. Без спама</strong><small>Не отправляйте много одинаковых или бессмысленных сообщений подряд.</small></div><span class="pill">Обязательно</span></div>
-      <div class="rule"><div><strong>3. Без рекламы</strong><small>Реклама и ссылки — только с разрешения администрации.</small></div><span class="pill">Обязательно</span></div>
-      <div class="rule"><div><strong>4. Без конфликтов</strong><small>Не провоцируйте ссоры и не мешайте общению.</small></div><span class="pill">Обязательно</span></div>
-      <div class="rule"><div><strong>5. Без запрещённого контента</strong><small>Не публикуйте опасные, незаконные или неприемлемые материалы.</small></div><span class="pill">Обязательно</span></div>
-      <div class="rule"><div><strong>6. Выполняйте решения администрации</strong><small>Не обходите ограничения и не выдавайте себя за администратора.</small></div><span class="pill">Обязательно</span></div>
-    </div>
-    <div class="card"><h3>Как выбирается наказание?</h3><p>За первое лёгкое нарушение обычно применяется минимальная мера. При повторении или намеренном нарушении наказание может быть увеличено. Администрация должна объяснить причину выдачи наказания.</p></div>
-  </section>
+ <section id="mute" class="panel mute active">
+  <h2 class="heading"><span class="dot"></span>Мут — временное ограничение</h2>
+  <p class="sub">Участник временно не может отправлять сообщения в чате.</p>
+  <table><thead><tr><th>Нарушение</th><th>Срок</th></tr></thead><tbody>
+   <tr><td>Небольшой спам</td><td>10 минут</td></tr>
+   <tr><td>Повторный спам</td><td>30 минут</td></tr>
+   <tr><td>Флуд сообщениями</td><td>1 час</td></tr>
+   <tr><td>Флуд стикерами или GIF</td><td>20 минут</td></tr>
+   <tr><td>Чрезмерный капс</td><td>10 минут</td></tr>
+   <tr><td>Оскорбление участника</td><td>1 час</td></tr>
+   <tr><td>Провокации</td><td>30 минут</td></tr>
+   <tr><td>Реклама без разрешения</td><td>2 часа</td></tr>
+   <tr><td>Продолжение спора после замечания</td><td>30 минут</td></tr>
+   <tr><td>Повторное нарушение после мута</td><td>3 часа</td></tr>
+  </tbody></table>
+ </section>
 
-  <section id="mute" class="panel mute">
-    <h2 class="section-title"><span class="dot"></span>Наказания — Мут</h2>
-    <p class="intro">Мут — временное ограничение на отправку сообщений.</p>
-    <div class="rule-list">
-      <div class="rule"><div><strong>Небольшой спам</strong><small>Несколько лишних или повторяющихся сообщений.</small></div><span class="pill">10 минут</span></div>
-      <div class="rule"><div><strong>Повторный спам</strong><small>Спам после замечания администрации.</small></div><span class="pill">30 минут</span></div>
-      <div class="rule"><div><strong>Массовый флуд</strong><small>Большое количество сообщений, мешающих чату.</small></div><span class="pill">1 час</span></div>
-      <div class="rule"><div><strong>Оскорбления без угроз</strong><small>Грубое общение и переход на личности.</small></div><span class="pill">1 час</span></div>
-      <div class="rule"><div><strong>Реклама без разрешения</strong><small>Публикация рекламы или приглашений.</small></div><span class="pill">2 часа</span></div>
-      <div class="rule"><div><strong>Продолжение конфликта</strong><small>Игнорирование просьбы прекратить спор.</small></div><span class="pill">30 минут</span></div>
-    </div>
-    <div class="card"><h3>Повторные нарушения</h3><p>Если участник повторяет то же нарушение в течение короткого времени, администрация может увеличить мут до 3–6 часов или вынести варн.</p></div>
-  </section>
+ <section id="warn" class="panel warn">
+  <h2 class="heading"><span class="dot"></span>Варн — официальное предупреждение</h2>
+  <p class="sub">Варн фиксируется администрацией за нарушение правил.</p>
+  <table><thead><tr><th>Нарушение</th><th>Наказание</th></tr></thead><tbody>
+   <tr><td>Повторные оскорбления</td><td>1 варн</td></tr>
+   <tr><td>Провокация конфликтов</td><td>1 варн</td></tr>
+   <tr><td>Неоднократное нарушение правил</td><td>1 варн</td></tr>
+   <tr><td>Игнорирование предупреждений администрации</td><td>1 варн</td></tr>
+   <tr><td>Повторная реклама</td><td>1 варн</td></tr>
+   <tr><td>Неуважение к администрации</td><td>1 варн</td></tr>
+   <tr><td>Попытка обхода ограничений</td><td>1–2 варна</td></tr>
+  </tbody></table>
+  <div class="box"><h3>Система накопления варнов</h3><ul>
+   <li>1 варн — предупреждение.</li><li>2 варна — мут на 6 часов.</li><li>3 варна — бан на 24 часа.</li><li>4 варна — бан на 3 дня.</li><li>5 варнов — бан на 7 дней.</li>
+  </ul></div>
+ </section>
 
-  <section id="warn" class="panel warn">
-    <h2 class="section-title"><span class="dot"></span>Наказания — Варн</h2>
-    <p class="intro">Варн — официальное предупреждение, которое фиксируется администрацией.</p>
-    <div class="rule-list">
-      <div class="rule"><div><strong>Повторные оскорбления</strong><small>Участник продолжает грубить после замечаний или мута.</small></div><span class="pill">1 варн</span></div>
-      <div class="rule"><div><strong>Провокация конфликтов</strong><small>Намеренное разжигание ссор между участниками.</small></div><span class="pill">1 варн</span></div>
-      <div class="rule"><div><strong>Игнорирование администрации</strong><small>Систематическое нарушение обоснованных требований модерации.</small></div><span class="pill">1 варн</span></div>
-      <div class="rule"><div><strong>Повторная реклама</strong><small>Реклама после предупреждения или временного ограничения.</small></div><span class="pill">1 варн</span></div>
-      <div class="rule"><div><strong>Злоупотребление упоминаниями</strong><small>Массовые отметки участников без причины.</small></div><span class="pill">1 варн</span></div>
-    </div>
-    <div class="card"><h3>Накопление варнов</h3><ul><li>1 варн — предупреждение.</li><li>2 варна — мут до 6 часов.</li><li>3 варна — временный бан на 1 день.</li><li>Новые серьёзные нарушения могут привести к более длительному бану.</li></ul></div>
-  </section>
+ <section id="ban" class="panel ban">
+  <h2 class="heading"><span class="dot"></span>Бан — ограничение доступа</h2>
+  <p class="sub">Применяется за серьёзные или систематические нарушения.</p>
+  <table><thead><tr><th>Нарушение</th><th>Срок</th></tr></thead><tbody>
+   <tr><td>Систематический спам</td><td>1 день</td></tr>
+   <tr><td>Массовая реклама</td><td>3 дня</td></tr>
+   <tr><td>Травля участников</td><td>3–7 дней</td></tr>
+   <tr><td>Угрозы участникам</td><td>7 дней</td></tr>
+   <tr><td>Обход предыдущего бана</td><td>7 дней</td></tr>
+   <tr><td>Мошенничество</td><td>Навсегда</td></tr>
+   <tr><td>Распространение личных данных</td><td>Навсегда</td></tr>
+   <tr><td>Серьёзные повторные нарушения</td><td>7–30 дней</td></tr>
+   <tr><td>Намеренный срыв работы чата</td><td>3–7 дней</td></tr>
+  </tbody></table>
+ </section>
 
-  <section id="ban" class="panel ban">
-    <h2 class="section-title"><span class="dot"></span>Наказания — Бан</h2>
-    <p class="intro">Бан — ограничение доступа участника к чату.</p>
-    <div class="rule-list">
-      <div class="rule"><div><strong>Травля и систематические преследования</strong><small>Целенаправленное унижение или преследование участника.</small></div><span class="pill">1–7 дней</span></div>
-      <div class="rule"><div><strong>Угрозы</strong><small>Угрозы участникам или попытки запугивания.</small></div><span class="pill">От 7 дней</span></div>
-      <div class="rule"><div><strong>Публикация личных данных</strong><small>Размещение чужих персональных данных без согласия.</small></div><span class="pill">Перманентно</span></div>
-      <div class="rule"><div><strong>Мошенничество</strong><small>Обман участников, выманивание денег или доступа к аккаунтам.</small></div><span class="pill">Перманентно</span></div>
-      <div class="rule"><div><strong>Обход бана</strong><small>Возвращение в чат для продолжения нарушений.</small></div><span class="pill">До перманентного</span></div>
-      <div class="rule"><div><strong>Тяжёлые повторные нарушения</strong><small>Систематическое нарушение правил после предыдущих наказаний.</small></div><span class="pill">От 3 дней</span></div>
-    </div>
-    <div class="card"><h3>Апелляция</h3><p>Участник может обратиться к администрации и спокойно объяснить ситуацию. Решение о снятии или сокращении наказания принимает ответственная администрация.</p></div>
-  </section>
+ <div class="box"><h3>Дополнительные положения</h3><ul>
+  <li>Администрация указывает причину выданного наказания.</li>
+  <li>При повторных нарушениях срок может быть увеличен.</li>
+  <li>За особо серьёзное нарушение бан может быть выдан сразу.</li>
+  <li>Участник имеет право подать апелляцию администрации.</li>
+  <li>Срок наказания отсчитывается с момента его выдачи.</li>
+ </ul><p style="margin-top:12px">Сроки являются внутренними правилами чата. Администрация рассматривает спорные ситуации индивидуально.</p></div>
 </main>
-<footer>Dima Rules · Правила ТГЧ · Администрация оставляет за собой право рассмотреть спорные ситуации индивидуально.</footer>
+<footer>Dima Rules · Правила ТГЧ</footer>
 <script>
-const buttons=document.querySelectorAll('.tab');
+const tabs=document.querySelectorAll('.tab');
 const panels=document.querySelectorAll('.panel');
-buttons.forEach(button=>{
-  button.addEventListener('click',()=>{
-    buttons.forEach(item=>item.classList.remove('active'));
-    panels.forEach(panel=>panel.classList.remove('active'));
-    button.classList.add('active');
-    document.getElementById(button.dataset.tab).classList.add('active');
-  });
-});
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+ tabs.forEach(x=>x.classList.remove('active'));
+ panels.forEach(x=>x.classList.remove('active'));
+ tab.classList.add('active');
+ document.getElementById(tab.dataset.panel).classList.add('active');
+}));
 </script>
 </body>
 </html>
