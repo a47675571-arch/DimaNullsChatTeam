@@ -1,225 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06132b">
-<title>Dima rules — Центр управления ТГЧ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Dima rules</title>
 <style>
-:root{--bg:#030914;--panel:#071a34;--panel2:#0a2144;--line:#087dff;--cyan:#31c8ff;--blue:#167bff;--text:#eaf6ff;--muted:#9bb8d7;--glow:0 0 18px #087dff77}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:#020713;background-image:radial-gradient(1px 1px at 8% 12%,#dff8ff 99%,transparent),radial-gradient(1px 1px at 22% 78%,#54baff 99%,transparent),radial-gradient(2px 2px at 74% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 64%,#8bdcff 99%,transparent),radial-gradient(ellipse at 70% 0%,#102b61 0,#06132b 38%,#020711 100%);background-size:190px 190px,240px 240px,310px 310px,220px 220px,auto;color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#030b19eF;border-right:1px solid #087dff66;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:30px;color:#fff;text-shadow:0 0 8px #2aaaff,0 0 22px #087dff;margin:8px 8px 3px}.subbrand{color:#8acbff;margin:0 8px 26px;font-size:12px}.nav{display:grid;gap:7px}.nav button{border:1px solid transparent;background:transparent;color:#cfe7ff;text-align:left;padding:11px 12px;border-radius:12px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{border-color:#168cff;background:linear-gradient(100deg,#0755b877,#07152d);box-shadow:var(--glow);color:white}.nav .ico{width:24px;text-align:center;font-size:18px}.side-note{margin-top:24px;padding:14px;border:1px solid #087dff88;border-radius:14px;text-align:center;color:#cceaff;background:linear-gradient(145deg,#102a55,#040d20);font-size:13px}.main{min-width:0;padding:20px 24px 45px}.topbar{display:flex;gap:14px;align-items:center;margin-bottom:18px}.search{flex:1;position:relative}.search input{width:100%;padding:13px 16px 13px 44px;background:#020916;border:1px solid #167bff88;color:white;border-radius:15px;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:27px;color:#69caff}.top-actions{display:flex;gap:9px}.btn{border:1px solid #168cff;background:linear-gradient(120deg,#0756bd,#09234c);color:white;border-radius:12px;padding:10px 14px;box-shadow:0 0 12px #087dff33}.btn:hover{filter:brightness(1.2);box-shadow:var(--glow)}.btn.secondary{background:#07162d;border-color:#315c89}.btn.danger{border-color:#ff5577;background:#52172b}.hero{border:1px solid #168cff;border-radius:20px;padding:34px 32px;min-height:250px;background:radial-gradient(ellipse at 78% 45%,#126fe866 0,transparent 35%),linear-gradient(110deg,#06142cf2 0%,#071c42e8 56%,#020b1ce8 100%);box-shadow:0 0 10px #168cffaa,0 0 35px #087dff44,inset 0 0 35px #087dff22;position:relative;overflow:hidden}.hero:before{content:"✦  ·       ✧       ·     ✦       ·       ✧";position:absolute;inset:12px 0 auto 0;color:#9be5ff;letter-spacing:24px;font-size:17px;text-shadow:0 0 12px #39baff;white-space:nowrap;opacity:.8}.hero:after{content:"♛";position:absolute;right:8%;top:-18px;font-size:190px;color:#7acbff30;text-shadow:0 0 20px #168cff,0 0 55px #168cff99;transform:rotate(8deg)}.hero h1{font:italic 900 clamp(40px,7vw,76px)/1 Georgia,serif;margin:8px 0 12px;letter-spacing:1px;text-shadow:0 0 7px #fff,0 0 17px #168cff,0 0 35px #087dff}.hero p{max-width:650px;color:#d7efff;margin:0;position:relative;z-index:1}.hero .tagline{position:relative;z-index:1;text-shadow:0 0 12px #28aaff}.hero-art{position:absolute;right:2%;bottom:-22px;width:43%;height:78%;pointer-events:none;opacity:.95;background:radial-gradient(circle at 65% 35%,#9ce8ff 0 2%,#248dff 3% 7%,#0b397b 20%,#06142c 35%,transparent 36%);filter:drop-shadow(0 0 20px #168cff)}.hero-art:before{content:"♜  ♜  ♜";position:absolute;right:0;bottom:15px;color:#79cfff;font-size:54px;letter-spacing:8px;text-shadow:0 0 10px #168cff,0 0 24px #087dff}.hero-art:after{content:"✧  ✦  ✧";position:absolute;right:18%;top:3%;font-size:38px;color:#dffaff;text-shadow:0 0 15px #fff,0 0 30px #168cff}.tagline{color:#50caff;font-weight:700;letter-spacing:2px;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 20px}.stat,.card,.section-panel{background:linear-gradient(145deg,#0b2142ef,#050f22);border:1px solid #178cffcc;border-radius:16px;padding:16px;box-shadow:0 0 14px #087dff22,0 7px 25px #0007,inset 0 0 18px #087dff0d}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{min-height:132px;text-align:left;border:1px solid #168cffff;border-radius:16px;padding:17px;background:radial-gradient(circle at 80% 15%,#1164b755,transparent 38%),linear-gradient(145deg,#0d2b58,#050e20);color:white;transition:.2s;box-shadow:inset 0 0 20px #087dff16,0 0 10px #087dff22}.tile:hover{transform:translateY(-3px);box-shadow:var(--glow)}.tile .big{font-size:30px;display:block;margin-bottom:8px}.tile b{display:block;font-size:16px}.tile small{color:#a9c9e8}.lower{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:15px}.section-title{font-size:21px;margin:0 0 12px}.news-item{padding:9px 0;border-bottom:1px solid #23466c;color:#cfe6ff}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.page-head h2{margin:0;font-size:27px}.muted{color:var(--muted)}.rule-list{display:grid;gap:10px}.rule{padding:14px 16px;border:1px solid #1c5e9d;border-radius:13px;background:#071a33}.rule h3{margin:0 0 5px;color:#8fd7ff;font-size:17px}.rule p{margin:0;color:#d4e8fa}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#0d4076;color:#bce5ff;font-size:12px;margin:3px}.table-wrap{overflow:auto;border:1px solid #1769b7;border-radius:13px}table{width:100%;border-collapse:collapse;min-width:560px;background:#06152b}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #193b61}th{color:#80ceff;background:#0b2445}td{color:#d9ecff}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{color:#9bcfff;font-size:13px}.field input,.field select,.field textarea{width:100%;background:#020c1b;border:1px solid #245b8d;border-radius:10px;color:white;padding:10px;outline:none}.field textarea{min-height:90px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{padding:12px;border-left:3px solid #36baff;background:#0a2443;color:#cceaff;border-radius:8px;margin:12px 0}.empty{padding:20px;text-align:center;color:#8caac8}.record{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px;border-bottom:1px solid #1d4168}.record:last-child{border:0}.record small{display:block;color:#9bb8d7}.hidden{display:none!important}.footer{text-align:center;color:#6689ad;font-size:12px;margin:28px 0 0}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.hero{min-height:220px;padding:28px 18px}.hero-art{right:-10%;width:48%;opacity:.55}.hero:after{font-size:115px;right:2%;top:0}.shell{display:block}.sidebar{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid #087dff66}.brand{font-size:25px;margin:3px 7px}.subbrand{margin:0 7px 10px}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.main{padding:13px}.topbar{align-items:stretch}.top-actions .btn{font-size:12px;padding:9px}.hero{padding:22px 18px}.hero:after{font-size:100px;right:0}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.grid{gap:9px}.tile{padding:13px;min-height:120px}.lower{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}}
+:root{--bg:#06101e;--panel:#0d1d32;--panel2:#102844;--line:#1d4568;--blue:#168bff;--cyan:#54dcff;--txt:#eaf6ff;--muted:#9bb4ca;--green:#51dfa2;--red:#ff7188;--gold:#ffd36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b62 0,transparent 55%),var(--bg);color:var(--txt);font:15px/1.6 system-ui,Arial,sans-serif}
+header{padding:27px 16px 20px;text-align:center;background:#08182beF;border-bottom:1px solid var(--line)}.brand{font-size:clamp(27px,6vw,43px);font-weight:900;letter-spacing:2px;text-shadow:0 0 18px #168bff}.brand span{color:var(--cyan)}header p{margin:4px 0 0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:7px;overflow-x:auto;padding:10px;background:#061426f2;border-bottom:1px solid var(--line)}button{cursor:pointer;color:var(--txt);font:inherit;font-weight:650;border:1px solid #28547b;background:#102b48;border-radius:11px;padding:9px 13px}button:hover,button.active,.primary{background:linear-gradient(120deg,#0875dc,#079ec3);border-color:#67dfff;box-shadow:0 0 14px #168bff55}button.danger{border-color:#8c3d56;background:#3a1c30}button.good{border-color:#267c66;background:#123d39}
+main{max-width:1100px;margin:auto;padding:18px 13px 50px}.page{display:none}.page.active{display:block}.hero,.card{background:linear-gradient(145deg,#10243d,#0b1a2e);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px #0003}.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:8px 0}.hero p,.muted,.small{color:var(--muted)}h2{margin:0 0 10px;font-size:22px}h3{margin:0 0 8px;color:var(--cyan)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.stat{background:#102b48;border:1px solid #24547b;border-radius:14px;padding:13px}.stat b{display:block;color:var(--cyan);font-size:25px}.tag{display:inline-block;border:1px solid #28618c;color:#8ce8ff;background:#0d2b45;border-radius:30px;padding:3px 10px;font-size:12px}
+ul,ol{padding-left:22px}li{margin:6px 0}.notice{padding:11px 13px;border-left:3px solid var(--cyan);background:#102b42;border-radius:8px;color:var(--muted);margin:10px 0}
+label{display:block;color:var(--muted);font-size:13px;margin-top:8px}input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2a5478;background:#07182a;color:var(--txt);font:inherit;margin:4px 0 9px}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.result{padding:12px;border:1px solid #28728b;background:#0b2d3b;border-radius:11px;margin-top:10px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--cyan)}.item{padding:12px;margin:9px 0;border:1px solid var(--line);border-radius:12px;background:#0a1a2d}.item p{margin:5px 0}.pill{font-size:12px;color:var(--gold)}.search{max-width:600px;margin:12px auto}footer{text-align:center;padding:22px;color:#7895af;font-size:13px}
+@media(max-width:600px){header{padding:20px 10px}.hero,.card{padding:14px}main{padding:12px 9px 35px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar">
-  <div class="brand">✦ Dima rules</div><div class="subbrand">Центр управления ТГЧ</div>
-  <nav class="nav" id="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
-    <button data-page="members"><span class="ico">👥</span>Участники</button>
-    <button data-page="mods"><span class="ico">🛡️</span>Модераторы</button>
-    <button data-page="admins"><span class="ico">♛</span>Администраторы</button>
-    <button data-page="vice"><span class="ico">👑</span>Вице-админы</button>
-    <button data-page="forms"><span class="ico">📋</span>Анкеты</button>
-    <button data-page="appeals"><span class="ico">⚖️</span>Апелляции</button>
-    <button data-page="penalties"><span class="ico">🔨</span>Наказания</button>
-    <button data-page="rating"><span class="ico">⭐</span>Оценивание</button>
-    <button data-page="journal"><span class="ico">📚</span>Журнал</button>
-  </nav>
-  <div class="side-note">♛<br><b>Порядок начинается с уважения</b><br><br>Dima rules 💙</div>
-</aside>
-<main class="main">
-  <div class="topbar">
-    <div class="search"><input id="searchInput" placeholder="Поиск по правилам и разделам..." oninput="searchRules()"></div>
-    <div class="top-actions"><button class="btn" onclick="showPage('forms')">＋ Добавить анкету</button></div>
-  </div>
+<header><div class="brand">♛ DIMA <span>RULES</span></div><p>Полный справочник правил и инструментов Telegram-чата</p></header>
+<nav id="nav">
+<button class="active" data-page="home">Главная</button><button data-page="members">Участники</button><button data-page="mods">Модераторы</button><button data-page="admins">Админы</button><button data-page="vice">Вице</button><button data-page="forms">Анкеты</button><button data-page="appeals">Апелляции</button><button data-page="penalties">Наказания</button><button data-page="calculators">Калькуляторы</button><button data-page="rating">Оценка</button><button data-page="journal">Журнал</button><button data-page="backup">Резерв</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><span class="tag">NEON BLUE EDITION</span><h1>Добро пожаловать в Dima rules</h1><p>Правила, полномочия администрации, анкеты, апелляции, калькуляторы и инструменты управления чатом — в одном месте.</p><div class="search"><input id="search" placeholder="Поиск по разделам и правилам…"></div><div class="actions"><button class="primary" onclick="go('members')">Открыть правила</button><button onclick="go('calculators')">Открыть калькуляторы</button></div></div>
+<div class="stats"><div class="stat"><b>4</b>категории ролей</div><div class="stat"><b id="formCount">0</b>анкет сохранено</div><div class="stat"><b id="appealCount">0</b>апелляций</div><div class="stat"><b id="logCount">0</b>записей журнала</div></div>
+<div class="grid">
+<div class="card"><h3>Участники</h3><p>Общение, запреты и ответственность.</p><button onclick="go('members')">Перейти</button></div>
+<div class="card"><h3>Команда</h3><p>Обязанности, полномочия, снятие и восстановление.</p><button onclick="go('mods')">Перейти</button></div>
+<div class="card"><h3>Анкеты и апелляции</h3><p>Создание заявок и управление их статусами.</p><button onclick="go('forms')">Перейти</button></div>
+<div class="card"><h3>Калькуляторы</h3><p>Срок наказания и оценка работы сотрудника.</p><button onclick="go('calculators')">Перейти</button></div>
+</div></section>
 
-  <section class="page active" id="home">
-    <div class="hero"><div class="hero-art" aria-hidden="true"></div><div class="tagline">ПРАВИЛА • ПОРЯДОК • РАЗВИТИЕ</div><h1>Dima rules</h1><p>Добро пожаловать в центр правил ТГЧ. Здесь собраны регламенты участников и администрации, порядок проверки анкет, апелляции, система наказаний и инструменты для работы команды.</p></div>
-    <div class="stats">
-      <div class="stat"><small>Записей в журнале</small><strong id="statJournal">0</strong></div>
-      <div class="stat"><small>Анкет в реестре</small><strong id="statForms">0</strong></div>
-      <div class="stat"><small>Апелляций</small><strong id="statAppeals">0</strong></div>
-      <div class="stat"><small>Оценок сотрудников</small><strong id="statRatings">0</strong></div>
-    </div>
-    <div class="grid">
-      <button class="tile" onclick="showPage('members')"><span class="big">👥</span><b>Правила участников</b><small>Права, обязанности и запреты</small></button>
-      <button class="tile" onclick="showPage('mods')"><span class="big">🛡️</span><b>Правила модераторов</b><small>Проверки и ответственность</small></button>
-      <button class="tile" onclick="showPage('admins')"><span class="big">♛</span><b>Правила администраторов</b><small>Полномочия и контроль</small></button>
-      <button class="tile" onclick="showPage('vice')"><span class="big">👑</span><b>Правила вице-админов</b><small>Дополнительный регламент</small></button>
-      <button class="tile" onclick="showPage('forms')"><span class="big">📋</span><b>Анкеты</b><small>Подача, проверка, исправление</small></button>
-      <button class="tile" onclick="showPage('appeals')"><span class="big">⚖️</span><b>Апелляции</b><small>Обжалование решений</small></button>
-      <button class="tile" onclick="showPage('penalties')"><span class="big">🔨</span><b>Наказания</b><small>Муты, варны и баны</small></button>
-      <button class="tile" onclick="showPage('rating')"><span class="big">⭐</span><b>Оценивание</b><small>Критерии от 1 до 5</small></button>
-    </div>
-    <div class="lower">
-      <div class="section-panel"><h2 class="section-title">Последние действия</h2><div id="homeJournal" class="muted">Пока записей нет. Добавленные действия появятся здесь.</div></div>
-      <div class="section-panel"><h2 class="section-title">Полезные инструменты</h2><div class="actions"><button class="btn" onclick="showPage('forms')">Проверить анкету</button><button class="btn" onclick="showPage('penalties')">Подобрать наказание</button><button class="btn" onclick="showPage('appeals')">Рассмотреть апелляцию</button></div><div class="notice">Правила на сайте — пример внутреннего регламента. Администрация может утвердить свои сроки и требования.</div></div>
-    </div>
-  </section>
+<section id="members" class="page"><div class="hero"><h1>Правила участников</h1><p>Обязательны для всех участников чата.</p></div>
+<div class="card"><h2>1. Общение и уважение</h2><ul><li>Уважайте участников, модераторов и администрацию.</li><li>Запрещены оскорбления, травля, угрозы, дискриминация и намеренные провокации.</li><li>Запрещены спам, флуд, массовые повторения сообщений и злоупотребление стикерами.</li><li>Не допускаются конфликты, намеренно мешающие общению.</li><li>Запрещено выдавать себя за другого участника или представителя администрации.</li></ul></div>
+<div class="card"><h2>2. Контент и безопасность</h2><ul><li>Не публикуйте личные данные других людей без их согласия.</li><li>Не отправляйте вредоносные ссылки, подозрительные файлы и мошеннические предложения.</li><li>Реклама, приглашения и массовые рассылки — только с разрешения администрации.</li><li>Соблюдайте тематику чата и закреплённые объявления.</li><li>Не обходите ограничения через дополнительные аккаунты.</li></ul></div>
+<div class="card"><h2>3. Решение споров</h2><ul><li>Не выясняйте отношения длительными перепалками в общем чате.</li><li>При споре с модератором обратитесь к старшей администрации.</li><li>Не удаляйте и не подделывайте доказательства при рассмотрении жалобы.</li></ul></div>
+<div class="card"><h2>4. Ответственность</h2><p>В зависимости от ситуации могут применяться устное замечание, предупреждение, ограничение сообщений, временное удаление или исключение из чата. Учитываются тяжесть нарушения, контекст и повторность.</p></div></section>
 
-  <section class="page" id="members">
-    <div class="page-head"><h2>👥 Правила участников ТГЧ</h2><span class="pill">Общие правила</span></div>
-    <div class="rule-list">
-      <article class="rule"><h3>1. Уважительное общение</h3><p>Общайтесь корректно. Запрещены оскорбления, травля, унижение, провокации и намеренное разжигание конфликтов.</p></article>
-      <article class="rule"><h3>2. Флуд и спам</h3><p>Не отправляйте бессмысленные повторяющиеся сообщения, массовые упоминания, рекламу без разрешения и нежелательные ссылки.</p></article>
-      <article class="rule"><h3>3. Личные границы</h3><p>Не публикуйте чужие личные данные, переписки или материалы без согласия владельца. Не требуйте личную информацию у участников.</p></article>
-      <article class="rule"><h3>4. Контент и безопасность</h3><p>Не размещайте незаконный, опасный или шокирующий контент. Не распространяйте вредоносные ссылки и подозрительные файлы.</p></article>
-      <article class="rule"><h3>5. Споры и жалобы</h3><p>Спорные ситуации решайте спокойно. Жалобы направляйте администрации с описанием ситуации и доступными доказательствами.</p></article>
-      <article class="rule"><h3>6. Выполнение решений</h3><p>Не обходите ограничения через другие аккаунты. Если не согласны с наказанием, используйте установленный порядок апелляции.</p></article>
-    </div>
-  </section>
+<section id="mods" class="page"><div class="hero"><h1>Правила модераторов</h1><p>Модератор поддерживает порядок и помогает участникам.</p></div>
+<div class="card"><h2>Обязанности</h2><ul><li>Следить за соблюдением правил и своевременно реагировать на нарушения.</li><li>Помогать участникам и отвечать корректно.</li><li>Проверять жалобы, анкеты и обращения в пределах своих полномочий.</li><li>Выдавать меры только при наличии понятного основания.</li><li>Фиксировать важные решения и передавать сложные случаи старшей администрации.</li><li>Соблюдать конфиденциальность и не использовать полномочия в личных целях.</li></ul></div>
+<div class="card"><h2>Основания для снятия</h2><ul><li>Злоупотребление правами или необоснованные наказания.</li><li>Систематическая неактивность без предупреждения.</li><li>Грубое нарушение правил, предвзятость или провоцирование конфликтов.</li><li>Разглашение закрытой информации.</li><li>Игнорирование обязанностей после предупреждений.</li></ul><h3>Возврат на должность</h3><p>Возможен после обращения и повторной оценки руководством. Автоматического восстановления нет; учитываются причина снятия и последующая активность.</p></div></section>
 
-  <section class="page" id="mods">
-    <div class="page-head"><h2>🛡️ Правила модераторов</h2><span class="pill">Регламент команды</span></div>
-    <div class="rule-list">
-      <article class="rule"><h3>Обязанности</h3><p>Следить за порядком, отвечать на обращения, проверять анкеты по единым критериям, фиксировать значимые решения и передавать сложные случаи старшей администрации.</p></article>
-      <article class="rule"><h3>Объективность</h3><p>Рассматривать участников без личных предпочтений. Решение должно опираться на правила и факты, а не на дружбу или конфликт.</p></article>
-      <article class="rule"><h3>Полномочия</h3><p>Выдавать предусмотренные регламентом предупреждения и ограничения, удалять спам, направлять жалобы старшей администрации.</p></article>
-      <article class="rule"><h3>Запрещено</h3><p>Использовать роль для личной выгоды, раскрывать служебную информацию, угрожать участникам, удалять доказательства или назначать наказания из мести.</p></article>
-      <article class="rule"><h3>Снятие и восстановление</h3><p>Роль может быть снята за систематическое бездействие, злоупотребление полномочиями или нарушение регламента. Повторное назначение возможно после рассмотрения заявки и оценки исправления ошибок.</p></article>
-    </div>
-  </section>
+<section id="admins" class="page"><div class="hero"><h1>Правила администраторов</h1><p>Администратор отвечает за работу чата и команды.</p></div>
+<div class="card"><h2>Обязанности</h2><ul><li>Координировать модераторов и проверять качество их работы.</li><li>Рассматривать сложные жалобы, апелляции и спорные решения.</li><li>Контролировать безопасность чата и актуальность правил.</li><li>Распределять задачи и помогать команде.</li><li>Принимать объективные решения и объяснять причины серьёзных мер.</li><li>Соблюдать конфиденциальность и не использовать статус в личных целях.</li></ul></div>
+<div class="card"><h2>Снятие, понижение и восстановление</h2><p>Основания: злоупотребление полномочиями, систематическая неактивность, нарушение доверия, игнорирование обязанностей или грубое нарушение правил. Возможность возвращения рассматривает руководство индивидуально.</p></div></section>
 
-  <section class="page" id="admins">
-    <div class="page-head"><h2>♛ Правила администраторов</h2><span class="pill">Старшая администрация</span></div>
-    <div class="rule-list">
-      <article class="rule"><h3>Ответственность</h3><p>Организовывать работу команды, утверждать спорные решения, контролировать соблюдение правил и обеспечивать одинаковый подход ко всем участникам.</p></article>
-      <article class="rule"><h3>Решения</h3><p>Сложные наказания, постоянные ограничения и кадровые решения должны иметь понятное обоснование и запись в журнале.</p></article>
-      <article class="rule"><h3>Контроль сотрудников</h3><p>Проводить проверку качества анкет, помогать младшему составу, разбирать жалобы на действия модераторов.</p></article>
-      <article class="rule"><h3>Запреты</h3><p>Нельзя использовать доступы в личных целях, скрывать серьёзные нарушения, изменять критерии задним числом или оказывать давление на заявителей.</p></article>
-    </div>
-  </section>
+<section id="vice" class="page"><div class="hero"><h1>Правила вице-администраторов</h1><p>Вице помогает руководителю и действует в рамках делегированных полномочий.</p></div>
+<div class="card"><h2>Обязанности и полномочия</h2><ul><li>Помогать координировать администрацию.</li><li>Проверять анкеты, жалобы и апелляции по поручению руководства.</li><li>Контролировать выполнение задач и своевременно сообщать о проблемах.</li><li>Подменять руководителя только в согласованных пределах.</li><li>Не менять ключевые правила и состав руководства единолично.</li><li>Передавать руководителю информацию о серьёзных ситуациях.</li></ul></div>
+<div class="card"><h2>Снятие и возврат</h2><p>Вице может быть снят за злоупотребление правами, бездействие, нарушение доверия или правил. Возврат рассматривается руководством индивидуально.</p></div></section>
 
-  <section class="page" id="vice">
-    <div class="page-head"><h2>👑 Правила вице-администраторов</h2><span class="pill">Особый регламент</span></div>
-    <div class="rule-list">
-      <article class="rule"><h3>1. Работа по поручению</h3><p>Вице-администратор помогает главной администрации и действует в пределах переданных полномочий.</p></article>
-      <article class="rule"><h3>2. Замещение</h3><p>При временном отсутствии главного администратора может координировать текущую работу, не меняя ключевые правила без согласования.</p></article>
-      <article class="rule"><h3>3. Контроль команды</h3><p>Следит за сроками проверок, помогает решать спорные ситуации и сообщает о серьёзных проблемах.</p></article>
-      <article class="rule"><h3>4. Ограничения</h3><p>Не передаёт полномочия другим лицам, не использует служебные доступы вне задач сообщества и фиксирует важные действия.</p></article>
-      <article class="rule"><h3>5. Ответственность</h3><p>За превышение полномочий, систематическое невыполнение обязанностей или злоупотребления может последовать предупреждение, ограничение полномочий или снятие роли.</p></article>
-    </div>
-  </section>
+<section id="forms" class="page"><div class="hero"><h1>Анкеты администрации</h1><p>Создавай заявки, назначай проверяющего и меняй статус. Сохранение работает в этом браузере.</p></div>
+<div class="card"><h2>Новая анкета</h2><label>Имя / ник кандидата</label><input id="fName" placeholder="Введите ник"><div class="row"><div><label>Должность</label><select id="fRole"><option>Младший модератор</option><option>Модератор</option><option>Старший модератор</option><option>Администратор</option><option>Вице-администратор</option></select></div><div><label>Проверяющий</label><input id="fReviewer" placeholder="Ник проверяющего"></div></div><label>Опыт и активность</label><textarea id="fInfo" placeholder="Опыт, часовой пояс, доступность, навыки…"></textarea><button class="primary" onclick="addForm()">Сохранить анкету</button><div id="formsList"></div></div></section>
 
-  <section class="page" id="forms">
-    <div class="page-head"><h2>📋 Анкеты и их проверка</h2><span class="pill">Реестр сохраняется в этом браузере</span></div>
-    <div class="section-panel">
-      <h3>Добавить анкету</h3>
-      <div class="form-grid">
-        <div class="field"><label>Имя / ник заявителя</label><input id="formName" placeholder="Например, Alex"></div>
-        <div class="field"><label>На какую роль</label><select id="formRole"><option>Участник</option><option>Модератор</option><option>Администратор</option><option>Вице-администратор</option></select></div>
-        <div class="field"><label>Статус</label><select id="formStatus"><option>На рассмотрении</option><option>Одобрена</option><option>Отказано</option><option>Нужно исправить</option></select></div>
-        <div class="field"><label>Проверяющий</label><input id="formReviewer" placeholder="Ник проверяющего"></div>
-      </div>
-      <div class="field" style="margin-top:12px"><label>Комментарий / причина решения</label><textarea id="formComment" placeholder="Укажите краткое обоснование..."></textarea></div>
-      <div class="actions"><button class="btn" onclick="addForm()">Сохранить анкету</button></div>
-    </div>
-    <div class="section-panel" style="margin-top:14px"><h3>Список анкет</h3><div id="formsList" class="muted">Анкет пока нет.</div></div>
-    <div class="notice"><b>Можно ли переписать анкету?</b> Да, если это разрешено правилами сообщества. Исправьте отмеченные пункты, не меняйте ответы ради обхода требований и отправьте обновлённую версию на повторную проверку. Сохраняйте предыдущий ответ и комментарий проверяющего.</div>
-  </section>
+<section id="appeals" class="page"><div class="hero"><h1>Апелляции</h1><p>Запрос на пересмотр предупреждения, ограничения или другого решения администрации.</p></div>
+<div class="card"><h2>Создать апелляцию</h2><label>Ваш ник</label><input id="aName" placeholder="Ник"><label>Ссылка на решение или сообщение (необязательно)</label><input id="aLink" placeholder="Ссылка"><label>Причина обращения</label><textarea id="aReason" placeholder="Опишите ситуацию спокойно и по существу"></textarea><button class="primary" onclick="addAppeal()">Сохранить апелляцию</button><div id="appealsList"></div></div>
+<div class="card"><h2>Если отказали</h2><ol><li>Внимательно прочитайте объяснение отказа.</li><li>Уточните, какие правила или доказательства были учтены.</li><li>Если появились новые факты, подайте повторное обращение без спама.</li><li>Окончательное решение принимает ответственная администрация.</li></ol></div></section>
 
-  <section class="page" id="appeals">
-    <div class="page-head"><h2>⚖️ Апелляции и отказ анкеты</h2><span class="pill">Порядок обжалования</span></div>
-    <div class="rule-list">
-      <article class="rule"><h3>Что делать при отказе?</h3><p>Спокойно прочитайте причину отказа. Если причина понятна — исправьте анкету и уточните возможность повторной подачи. Если считаете решение ошибочным — подайте апелляцию.</p></article>
-      <article class="rule"><h3>Как подать апелляцию</h3><p>Укажите ник, дату решения, роль, причину несогласия и приложите относящиеся к делу доказательства. Попросите независимого администратора пересмотреть решение.</p></article>
-      <article class="rule"><h3>Срок и результат</h3><p>Рекомендуемый срок рассмотрения — до 48 часов. Возможные решения: отказ подтверждён, отказ отменён, анкета отправлена на исправление или запрошены дополнительные сведения.</p></article>
-      <article class="rule"><h3>Что нельзя делать</h3><p>Не спамьте жалобами, не оскорбляйте проверяющего и не публикуйте личные данные. Повторная апелляция должна содержать новые аргументы или доказательства.</p></article>
-    </div>
-    <div class="section-panel" style="margin-top:14px">
-      <h3>Подать апелляцию в локальный реестр</h3>
-      <div class="form-grid">
-        <div class="field"><label>Ваш ник</label><input id="appealName" placeholder="Имя / ник"></div>
-        <div class="field"><label>Решение по анкете</label><select id="appealDecision"><option>Отказано</option><option>Нужно исправить</option><option>Другое решение</option></select></div>
-      </div>
-      <div class="field" style="margin-top:12px"><label>Почему вы не согласны?</label><textarea id="appealReason" placeholder="Опишите ситуацию и аргументы..."></textarea></div>
-      <div class="actions"><button class="btn" onclick="addAppeal()">Отправить в реестр</button><button class="btn secondary" onclick="copyTemplate()">Скопировать шаблон</button></div>
-      <div id="appealsList" style="margin-top:12px"></div>
-    </div>
-  </section>
+<section id="penalties" class="page"><div class="hero"><h1>Таблица наказаний</h1><p>Примерная шкала. Конкретная мера зависит от обстоятельств и тяжести нарушения.</p></div>
+<div class="card tablewrap"><table><thead><tr><th>Нарушение</th><th>Первый случай</th><th>Повторное нарушение</th></tr></thead><tbody>
+<tr><td>Флуд / спам</td><td>Замечание или предупреждение</td><td>Ограничение сообщений</td></tr><tr><td>Оскорбления</td><td>Предупреждение</td><td>Ограничение или удаление</td></tr><tr><td>Реклама без разрешения</td><td>Удаление сообщения</td><td>Ограничение доступа</td></tr><tr><td>Провокации / травля</td><td>Предупреждение или ограничение</td><td>Удаление из чата</td></tr><tr><td>Выдача себя за администрацию</td><td>Предупреждение</td><td>Ограничение или удаление</td></tr><tr><td>Опасные / мошеннические ссылки</td><td>Удаление и проверка</td><td>Блокировка</td></tr></tbody></table></div></section>
 
-  <section class="page" id="penalties">
-    <div class="page-head"><h2>🔨 Система наказаний</h2><span class="pill">Примерная шкала</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Нарушение / повтор</th><th>Рекомендуемая мера</th><th>Примечание</th></tr></thead><tbody>
-      <tr><td>Небольшое нарушение впервые</td><td>Устное замечание</td><td>Объяснить правило</td></tr>
-      <tr><td>Повторное нарушение</td><td>Предупреждение</td><td>Зафиксировать</td></tr>
-      <tr><td>Флуд / спам</td><td>Мут 10–30 минут</td><td>По ситуации</td></tr>
-      <tr><td>Продолжение после предупреждения</td><td>Мут 1–3 часа</td><td>Учитывать историю</td></tr>
-      <tr><td>Систематические нарушения</td><td>Мут до 24 часов или временный бан</td><td>Рассмотрение администрацией</td></tr>
-      <tr><td>Серьёзное нарушение</td><td>Временный бан</td><td>С обязательным обоснованием</td></tr>
-      <tr><td>Повторные серьёзные нарушения</td><td>Рассмотрение постоянного ограничения</td><td>Решение старшей администрации</td></tr>
-    </tbody></table></div>
-    <div class="section-panel" style="margin-top:14px">
-      <h3>Калькулятор ориентировочного наказания</h3>
-      <div class="form-grid">
-        <div class="field"><label>Тип нарушения</label><select id="penaltyType"><option value="minor">Небольшое нарушение</option><option value="spam">Флуд / спам</option><option value="repeat">Повторное нарушение</option><option value="serious">Серьёзное нарушение</option></select></div>
-        <div class="field"><label>Повторность</label><select id="penaltyRepeat"><option value="1">Впервые</option><option value="2">Повторно</option><option value="3">Систематически</option></select></div>
-      </div>
-      <div class="actions"><button class="btn" onclick="calculatePenalty()">Рассчитать рекомендацию</button></div><div id="penaltyResult" class="notice hidden"></div>
-    </div>
-  </section>
+<section id="calculators" class="page"><div class="hero"><h1>Рабочие калькуляторы</h1><p>Расчёты выполняются прямо на странице.</p></div>
+<div class="grid"><div class="card"><h2>Калькулятор срока наказания</h2><label>Базовый срок в минутах</label><input id="base" type="number" min="0" value="30"><label>Количество повторных нарушений</label><input id="repeats" type="number" min="0" value="0"><label>Множитель за каждое повторение</label><input id="mult" type="number" min="1" step=".1" value="1.5"><button class="primary" onclick="calcTime()">Рассчитать срок</button><div class="result" id="timeResult">Здесь появится результат.</div></div>
+<div class="card"><h2>Калькулятор оценки сотрудника</h2><p class="small">Выставь баллы от 1 до 5 по каждому критерию.</p><div id="scoreFields"></div><button class="primary" onclick="calcRating()">Рассчитать оценку</button><div class="result" id="ratingResult">Здесь появится средний балл.</div></div></div>
+<div class="notice">Калькулятор помогает считать ориентировочные значения. Решение о мере наказания всегда принимает уполномоченная администрация.</div></section>
 
-  <section class="page" id="rating">
-    <div class="page-head"><h2>⭐ Оценивание сотрудников</h2><span class="pill">Шкала от 1 до 5</span></div>
-    <div class="table-wrap"><table><thead><tr><th>Критерий</th><th>Что оценивается</th><th>Баллы</th></tr></thead><tbody>
-      <tr><td>Активность</td><td>Регулярное присутствие и участие в работе</td><td>1–5</td></tr>
-      <tr><td>Проверка анкет</td><td>Качество, внимательность, обоснованность</td><td>1–5</td></tr>
-      <tr><td>Знание правил</td><td>Правильное применение регламента</td><td>1–5</td></tr>
-      <tr><td>Общение</td><td>Вежливость, спокойствие, помощь участникам</td><td>1–5</td></tr>
-      <tr><td>Ответственность</td><td>Выполнение обещаний и фиксация действий</td><td>1–5</td></tr>
-      <tr><td>Командная работа</td><td>Взаимодействие с коллегами</td><td>1–5</td></tr>
-    </tbody></table></div>
-    <div class="section-panel" style="margin-top:14px">
-      <h3>Добавить оценку</h3>
-      <div class="form-grid">
-        <div class="field"><label>Сотрудник</label><input id="ratingName" placeholder="Ник сотрудника"></div>
-        <div class="field"><label>Роль</label><select id="ratingRole"><option>Модератор</option><option>Администратор</option><option>Вице-администратор</option></select></div>
-        <div class="field"><label>Оценка</label><select id="ratingValue"><option value="5">5 — Отлично</option><option value="4">4 — Хорошо</option><option value="3">3 — Удовлетворительно</option><option value="2">2 — Слабо</option><option value="1">1 — Неудовлетворительно</option></select></div>
-        <div class="field"><label>Комментарий</label><input id="ratingComment" placeholder="Краткое обоснование"></div>
-      </div><div class="actions"><button class="btn" onclick="addRating()">Сохранить оценку</button></div><div id="ratingsList"></div>
-    </div>
-  </section>
+<section id="rating" class="page"><div class="hero"><h1>Критерии оценки администрации</h1><p>Единая шкала для регулярной и справедливой оценки команды.</p></div><div class="card tablewrap"><table><thead><tr><th>Критерий</th><th>Что проверяется</th><th>Пример ориентира</th></tr></thead><tbody><tr><td>Активность</td><td>Регулярное присутствие и выполнение задач</td><td>Согласованная норма команды</td></tr><tr><td>Проверка анкет</td><td>Качество и своевременность</td><td>Без формальных отказов</td></tr><tr><td>Помощь участникам</td><td>Вежливость и полезность ответов</td><td>Корректные консультации</td></tr><tr><td>Модерация</td><td>Объективность и знание правил</td><td>Решения с основаниями</td></tr><tr><td>Командная работа</td><td>Связь, отчётность, выполнение поручений</td><td>Своевременные отчёты</td></tr></tbody></table></div><div class="card"><h2>Шкала от 1 до 5</h2><p><b>5</b> — отлично; <b>4</b> — хорошо; <b>3</b> — удовлетворительно; <b>2</b> — требуется улучшение; <b>1</b> — неудовлетворительно.</p></div></section>
 
-  <section class="page" id="journal">
-    <div class="page-head"><h2>📚 Журнал действий</h2><button class="btn danger" onclick="clearJournal()">Очистить журнал</button></div>
-    <div class="notice">Журнал хранится локально в браузере этого устройства. Для общей работы нескольких администраторов понадобится подключённая база данных.</div>
-    <div class="section-panel"><div id="journalList" class="muted">Записей пока нет.</div><div class="actions"><button class="btn secondary" onclick="exportData()">Экспорт резервной копии</button><label class="btn secondary" for="importFile">Импорт копии</label><input class="hidden" type="file" id="importFile" accept="application/json" onchange="importData(event)"></div></div>
-  </section>
-  <div class="footer">Dima rules • Правила создают порядок • Локальная версия сайта</div>
-</main>
-</div>
+<section id="journal" class="page"><div class="hero"><h1>Журнал действий</h1><p>Здесь отображаются действия, выполненные в этом браузере.</p></div><div class="card"><div class="actions"><button onclick="renderLog()">Обновить</button><button class="danger" onclick="clearLog()">Очистить журнал</button></div><div id="logList"></div></div></section>
+
+<section id="backup" class="page"><div class="hero"><h1>Резервное копирование</h1><p>Сохрани данные анкет, апелляций и журнала в JSON-файл или восстанови их.</p></div><div class="card"><button class="primary" onclick="exportData()">Скачать резервную копию</button><label>Импорт JSON-файла</label><input type="file" id="importFile" accept=".json,application/json"><button onclick="importData()">Восстановить данные</button><div class="notice">Данные хранятся локально в браузере и не синхронизируются автоматически с другими устройствами или администраторами.</div></div></section>
+</main><footer>Dima rules · Единый файл index.html · Тёмно-синий неоновый дизайн</footer>
 <script>
-const $=id=>document.getElementById(id);
-const read=(key)=>{try{return JSON.parse(localStorage.getItem('dima_'+key)||'[]')}catch(e){return[]}};
-const save=(key,data)=>localStorage.setItem('dima_'+key,JSON.stringify(data));
-let forms=read('forms'),appeals=read('appeals'),ratings=read('ratings'),journal=read('journal');
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('searchInput').value='';window.scrollTo({top:0,behavior:'smooth'});if(id==='forms')renderForms();if(id==='appeals')renderAppeals();if(id==='rating')renderRatings();if(id==='journal')renderJournal()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-function log(action,detail){journal.unshift({action,detail,date:new Date().toLocaleString('ru-RU')});journal=journal.slice(0,200);save('journal',journal);refreshStats();renderJournal();renderHomeJournal()}
-function addForm(){let name=$('formName').value.trim();if(!name){alert('Введите имя или ник заявителя.');return}forms.unshift({id:Date.now(),name,role:$('formRole').value,status:$('formStatus').value,reviewer:$('formReviewer').value.trim()||'Не указан',comment:$('formComment').value.trim(),date:new Date().toLocaleString('ru-RU')});save('forms',forms);log('Добавлена анкета',name+' — '+forms[0].status);['formName','formReviewer','formComment'].forEach(x=>$(x).value='');renderForms();refreshStats()}
-function setFormStatus(id,status){let f=forms.find(x=>x.id===id);if(!f)return;f.status=status;save('forms',forms);log('Изменён статус анкеты',f.name+' — '+status);renderForms();refreshStats()}
-function deleteForm(id){if(!confirm('Удалить эту запись анкеты?'))return;forms=forms.filter(x=>x.id!==id);save('forms',forms);log('Удалена анкета','Запись реестра');renderForms();refreshStats()}
-function renderForms(){$('formsList').innerHTML=forms.length?forms.map(f=>`<div class="record"><div><b>${esc(f.name)}</b> <span class="pill">${esc(f.role)}</span><small>${esc(f.date)} • Проверяющий: ${esc(f.reviewer)}<br>Статус: ${esc(f.status)}${f.comment?' • '+esc(f.comment):''}</small></div><div class="actions"><select aria-label="Статус" onchange="setFormStatus(${f.id},this.value)"><option ${f.status==='На рассмотрении'?'selected':''}>На рассмотрении</option><option ${f.status==='Одобрена'?'selected':''}>Одобрена</option><option ${f.status==='Отказано'?'selected':''}>Отказано</option><option ${f.status==='Нужно исправить'?'selected':''}>Нужно исправить</option></select><button class="btn danger" onclick="deleteForm(${f.id})">×</button></div></div>`).join(''):'<div class="empty">Анкет пока нет.</div>'}
-function addAppeal(){let name=$('appealName').value.trim(),reason=$('appealReason').value.trim();if(!name||!reason){alert('Заполните ник и причину апелляции.');return}appeals.unshift({id:Date.now(),name,decision:$('appealDecision').value,reason,date:new Date().toLocaleString('ru-RU'),status:'На рассмотрении'});save('appeals',appeals);log('Добавлена апелляция',name);$('appealName').value='';$('appealReason').value='';renderAppeals();refreshStats()}
-function setAppealStatus(id,status){let a=appeals.find(x=>x.id===id);if(!a)return;a.status=status;save('appeals',appeals);log('Рассмотрена апелляция',a.name+' — '+status);renderAppeals()}
-function renderAppeals(){$('appealsList').innerHTML=appeals.length?appeals.map(a=>`<div class="record"><div><b>${esc(a.name)}</b><small>${esc(a.date)} • ${esc(a.decision)}<br>${esc(a.reason)}<br>Статус: ${esc(a.status)}</small></div><select onchange="setAppealStatus(${a.id},this.value)"><option ${a.status==='На рассмотрении'?'selected':''}>На рассмотрении</option><option ${a.status==='Одобрена'?'selected':''}>Одобрена</option><option ${a.status==='Отклонена'?'selected':''}>Отклонена</option><option ${a.status==='Нужны сведения'?'selected':''}>Нужны сведения</option></select></div>`).join(''):'<div class="empty">Апелляций пока нет.</div>'}
-function copyTemplate(){let t='Апелляция\\nНик: \\nРоль: \\nДата отказа: \\nПричина несогласия: \\nДоказательства: \\nПрошу пересмотреть решение.';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert('Шаблон скопирован.')).catch(()=>prompt('Скопируйте шаблон:',t))}else prompt('Скопируйте шаблон:',t)}
-function calculatePenalty(){let type=$('penaltyType').value,r=+$('penaltyRepeat').value,base={minor:['Устное замечание','Предупреждение','Рассмотрение модератором'],spam:['Мут 10 минут','Мут 30–60 минут','Мут 1–3 часа'],repeat:['Предупреждение','Мут 1–3 часа','Рассмотрение временного ограничения'],serious:['Передать старшей администрации','Временный бан по регламенту','Индивидуальное рассмотрение']}[type];$('penaltyResult').textContent='Рекомендация: '+base[r-1]+'. Проверьте обстоятельства, историю нарушений и действующий регламент перед решением.';$('penaltyResult').classList.remove('hidden')}
-function addRating(){let name=$('ratingName').value.trim();if(!name){alert('Введите имя сотрудника.');return}ratings.unshift({id:Date.now(),name,role:$('ratingRole').value,value:+$('ratingValue').value,comment:$('ratingComment').value.trim(),date:new Date().toLocaleString('ru-RU')});save('ratings',ratings);log('Добавлена оценка',name+' — '+ratings[0].value+'/5');$('ratingName').value='';$('ratingComment').value='';renderRatings();refreshStats()}
-function renderRatings(){$('ratingsList').innerHTML=ratings.length?'<h3>История оценок</h3>'+ratings.map(r=>`<div class="record"><div><b>${esc(r.name)}</b><small>${esc(r.role)} • ${esc(r.date)}${r.comment?' • '+esc(r.comment):''}</small></div><b>${'★'.repeat(r.value)}${'☆'.repeat(5-r.value)} (${r.value}/5)</b></div>`).join(''):'<div class="empty">Оценок пока нет.</div>'}
-function renderJournal(){$('journalList').innerHTML=journal.length?journal.map(j=>`<div class="record"><div><b>${esc(j.action)}</b><small>${esc(j.detail)}</small></div><small>${esc(j.date)}</small></div>`).join(''):'<div class="empty">Записей пока нет.</div>'}
-function renderHomeJournal(){$('homeJournal').innerHTML=journal.length?journal.slice(0,5).map(j=>`<div class="news-item"><b>${esc(j.action)}</b> — ${esc(j.detail)}<small style="display:block;color:#799cbd">${esc(j.date)}</small></div>`).join(''):'Пока записей нет. Добавленные действия появятся здесь.'}
-function refreshStats(){$('statJournal').textContent=journal.length;$('statForms').textContent=forms.length;$('statAppeals').textContent=appeals.length;$('statRatings').textContent=ratings.length}
-function clearJournal(){if(!confirm('Очистить журнал действий?'))return;journal=[];save('journal',journal);renderJournal();renderHomeJournal();refreshStats()}
-function exportData(){let data={forms,appeals,ratings,journal};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dima-rules-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);forms=Array.isArray(d.forms)?d.forms:[];appeals=Array.isArray(d.appeals)?d.appeals:[];ratings=Array.isArray(d.ratings)?d.ratings:[];journal=Array.isArray(d.journal)?d.journal:[];['forms','appeals','ratings','journal'].forEach(k=>save(k,eval(k)));renderForms();renderAppeals();renderRatings();renderJournal();renderHomeJournal();refreshStats();alert('Резервная копия загружена.')}catch(err){alert('Не удалось прочитать файл резервной копии.')}};reader.readAsText(file);e.target.value=''}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function searchRules(){let q=$('searchInput').value.trim().toLowerCase();if(!q){document.querySelectorAll('.rule').forEach(r=>r.classList.remove('hidden'));return}let matches=[];document.querySelectorAll('.page').forEach(p=>{let found=false;p.querySelectorAll('.rule,.tile,.news-item').forEach(el=>{let yes=el.innerText.toLowerCase().includes(q);el.classList.toggle('hidden',!yes);if(yes)found=true});if(p.id!=='home'&&found)matches.push(p.id)});if(matches.length){showPage(matches[0]);$('searchInput').value=q;document.querySelectorAll('.rule').forEach(r=>r.classList.toggle('hidden',!r.innerText.toLowerCase().includes(q)))}else{document.querySelectorAll('.rule').forEach(r=>r.classList.toggle('hidden',q&&!r.innerText.toLowerCase().includes(q)))}}
-refreshStats();renderHomeJournal();
+const pageEls=[...document.querySelectorAll('.page')];
+function go(id){pageEls.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function get(k){try{return JSON.parse(localStorage.getItem('dima_'+k)||'[]')}catch(e){return []}}
+function put(k,v){localStorage.setItem('dima_'+k,JSON.stringify(v));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function log(action){let a=get('log');a.unshift({action,time:new Date().toLocaleString('ru-RU')});put('log',a.slice(0,200));refreshCounts();}
+function refreshCounts(){document.getElementById('formCount').textContent=get('forms').length;document.getElementById('appealCount').textContent=get('appeals').length;document.getElementById('logCount').textContent=get('log').length;}
+function addForm(){let n=fName.value.trim(),info=fInfo.value.trim();if(!n||!info){alert('Заполни ник и информацию.');return}let a=get('forms');a.unshift({id:Date.now(),name:n,role:fRole.value,reviewer:fReviewer.value.trim(),info,status:'На рассмотрении',date:new Date().toLocaleString('ru-RU')});put('forms',a);log('Создана анкета: '+n);fName.value='';fInfo.value='';fReviewer.value='';renderForms();}
+function renderForms(){let a=get('forms');formsList.innerHTML=a.length?a.map(x=>`<div class="item"><b>${esc(x.name)}</b> · ${esc(x.role)}<p>${esc(x.info)}</p><p class="small">Проверяющий: ${esc(x.reviewer||'не назначен')} · ${esc(x.date)}</p><label>Статус</label><select onchange="setFormStatus(${x.id},this.value)">${['На рассмотрении','Одобрено','Отказано','Нужны исправления'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="danger" onclick="deleteEntry('forms',${x.id},renderForms)">Удалить</button></div>`).join(''):'<p class="muted">Анкет пока нет.</p>'}
+function setFormStatus(id,s){let a=get('forms'),x=a.find(v=>v.id===id);if(x){x.status=s;put('forms',a);log('Изменён статус анкеты '+x.name+': '+s);}}
+function addAppeal(){let n=aName.value.trim(),r=aReason.value.trim();if(!n||!r){alert('Заполни ник и причину.');return}let a=get('appeals');a.unshift({id:Date.now(),name:n,link:aLink.value.trim(),reason:r,status:'Новая',date:new Date().toLocaleString('ru-RU')});put('appeals',a);log('Создана апелляция: '+n);aName.value='';aLink.value='';aReason.value='';renderAppeals();}
+function renderAppeals(){let a=get('appeals');appealsList.innerHTML=a.length?a.map(x=>`<div class="item"><b>${esc(x.name)}</b><p>${esc(x.reason)}</p>${x.link?`<p><a style="color:var(--cyan)" href="${esc(x.link)}" target="_blank" rel="noopener">Ссылка на материалы</a></p>`:''}<p class="small">${esc(x.date)}</p><label>Статус</label><select onchange="setAppealStatus(${x.id},this.value)">${['Новая','Рассматривается','Удовлетворена','Отклонена'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="danger" onclick="deleteEntry('appeals',${x.id},renderAppeals)">Удалить</button></div>`).join(''):'<p class="muted">Апелляций пока нет.</p>'}
+function setAppealStatus(id,s){let a=get('appeals'),x=a.find(v=>v.id===id);if(x){x.status=s;put('appeals',a);log('Изменён статус апелляции '+x.name+': '+s);}}
+function deleteEntry(key,id,render){if(!confirm('Удалить запись?'))return;put(key,get(key).filter(x=>x.id!==id));log('Удалена запись из раздела '+key);render();refreshCounts();}
+function calcTime(){let b=Math.max(0,Number(base.value)||0),r=Math.max(0,Math.floor(Number(repeats.value)||0)),m=Math.max(1,Number(mult.value)||1),v=Math.round(b*Math.pow(m,r)),h=Math.floor(v/60),min=v%60;timeResult.textContent=`Итог: ${v} минут (${h} ч ${min} мин).`;log('Выполнен расчёт срока наказания');}
+const criteria=['Активность','Проверка анкет','Помощь участникам','Качество модерации','Командная работа'];
+scoreFields.innerHTML=criteria.map((s,i)=>`<label>${s}</label><select id="score${i}"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3" selected>3 — удовлетворительно</option><option value="2">2 — требуется улучшение</option><option value="1">1 — неудовлетворительно</option></select>`).join('');
+function calcRating(){let v=criteria.map((_,i)=>Number(document.getElementById('score'+i).value)),avg=v.reduce((a,b)=>a+b,0)/v.length;ratingResult.textContent=`Средняя оценка: ${avg.toFixed(2)} / 5. `+(avg>=4.5?'Отличный результат':avg>=3.5?'Хорошая работа':avg>=2.5?'Есть направления для улучшения':'Нужен план улучшения');log('Выполнена оценка сотрудника: '+avg.toFixed(2));}
+function renderLog(){let a=get('log');logList.innerHTML=a.length?a.map(x=>`<div class="item"><span class="pill">${esc(x.time)}</span><p>${esc(x.action)}</p></div>`).join(''):'<p class="muted">Журнал пуст.</p>'}
+function clearLog(){if(confirm('Очистить журнал действий?')){put('log',[]);renderLog();refreshCounts();}}
+function exportData(){let data={forms:get('forms'),appeals:get('appeals'),log:get('log')},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dima-rules-backup.json';a.click();URL.revokeObjectURL(url);log('Создана резервная копия');}
+function importData(){let file=importFile.files[0];if(!file){alert('Выбери JSON-файл.');return}let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);['forms','appeals','log'].forEach(k=>{if(Array.isArray(d[k]))put(k,d[k])});renderAll();log('Восстановлена резервная копия');alert('Данные восстановлены.');}catch(e){alert('Не удалось прочитать файл. Проверь JSON.')}};reader.readAsText(file);}
+function renderAll(){renderForms();renderAppeals();renderLog();refreshCounts();}
+search.addEventListener('input',()=>{let q=search.value.toLowerCase().trim();if(!q)return;let found=pageEls.find(p=>p.innerText.toLowerCase().includes(q));if(found)go(found.id);});
+renderAll();
 </script>
-</body>
-</html>
+</body></html>
