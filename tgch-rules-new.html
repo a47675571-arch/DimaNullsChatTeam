@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>ТГЧ RULES — Мут / Варн / Бан</title>
+<style>
+:root{--bg:#090d16;--surface:#121a28;--surface2:#182438;--stroke:#29384d;--text:#f2f6fc;--muted:#a7b4c6;--cyan:#62d8ef;--red:#ff667d;--gold:#ffcc70}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101d30,#090d16 58%);color:var(--text);font:16px/1.55 system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:42px 18px 30px;text-align:center;border-bottom:1px solid var(--stroke)}
+.mark{width:64px;height:64px;margin:auto;border:2px solid var(--cyan);border-radius:20px;display:grid;place-items:center;font-size:23px;font-weight:900;letter-spacing:1px;color:var(--cyan);box-shadow:0 0 28px #62d8ef33}
+h1{font-size:clamp(28px,6vw,43px);margin:14px 0 2px;letter-spacing:2px}header p{margin:0;color:var(--muted)}
+main{max-width:920px;margin:auto;padding:25px 16px 55px}
+.lead{padding:16px 18px;background:#111e2e;border:1px solid var(--stroke);border-radius:16px;margin-bottom:24px;color:#dce8f6}
+.lead b{color:var(--cyan)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+nav button{padding:17px 10px;border:1px solid var(--stroke);border-radius:15px;background:#111a28;color:var(--text);font-weight:800;font-size:17px;cursor:pointer;transition:.18s}
+nav button:hover{transform:translateY(-2px);border-color:var(--cyan)}
+nav button[aria-selected="true"]{background:#17334a;border-color:var(--cyan);box-shadow:0 0 20px #62d8ef24}
+.panel{display:none}.panel.show{display:block}
+.panel-head{display:flex;align-items:center;gap:12px;margin:0 0 5px;font-size:25px}
+.symbol{width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 13px currentColor}
+.mute .symbol{background:var(--gold);color:var(--gold)}.warn .symbol{background:#ffa46b;color:#ffa46b}.ban .symbol{background:var(--red);color:var(--red)}
+.desc{color:var(--muted);margin:0 0 17px}
+.table-wrap{overflow-x:auto;border:1px solid var(--stroke);border-radius:15px;background:#101927}
+table{width:100%;border-collapse:collapse;min-width:320px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #263449}th{background:#19283b;color:#c9d8e9;font-size:13px;text-transform:uppercase;letter-spacing:.5px}tr:last-child td{border-bottom:0}td:last-child{font-weight:800;white-space:nowrap}
+.mute td:last-child{color:var(--gold)}.warn td:last-child{color:#ffb27f}.ban td:last-child{color:#ff8798}
+.info{margin-top:17px;padding:17px 18px;border:1px solid var(--stroke);border-radius:15px;background:var(--surface)}
+.info h3{margin:0 0 8px;font-size:17px}.info p{margin:0;color:var(--muted)}.info ul{margin:6px 0 0;padding-left:22px;color:var(--muted)}.info li{margin:6px 0}
+footer{text-align:center;border-top:1px solid var(--stroke);padding:20px;color:#8494a9;font-size:13px}
+@media(max-width:520px){nav{gap:7px}nav button{font-size:15px;padding:14px 5px}th,td{padding:12px 10px;font-size:14px}.panel-head{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mark">TR</div>
+ <h1>ТГЧ RULES</h1>
+ <p>Официальные правила чата и сроки наказаний</p>
+</header>
+<main>
+ <div class="lead"><b>Внимание!</b> Правила действуют для всех участников ТГЧ. Выбирай категорию наказания ниже, чтобы посмотреть нарушения и сроки.</div>
+ <nav aria-label="Категории наказаний">
+  <button type="button" data-target="mute" aria-selected="true">МУТ</button>
+  <button type="button" data-target="warn" aria-selected="false">ВАРН</button>
+  <button type="button" data-target="ban" aria-selected="false">БАН</button>
+ </nav>
+
+ <section id="mute" class="panel mute show">
+  <h2 class="panel-head"><span class="symbol"></span>Мут — ограничение сообщений</h2>
+  <p class="desc">Временный запрет на отправку сообщений в чате.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Нарушение</th><th>Срок</th></tr></thead>
+   <tbody>
+    <tr><td>Небольшой спам</td><td>10 минут</td></tr>
+    <tr><td>Повторный спам</td><td>30 минут</td></tr>
+    <tr><td>Флуд сообщениями</td><td>1 час</td></tr>
+    <tr><td>Флуд стикерами или GIF</td><td>20 минут</td></tr>
+    <tr><td>Чрезмерный капс</td><td>10 минут</td></tr>
+    <tr><td>Оскорбление участника</td><td>1 час</td></tr>
+    <tr><td>Провокации</td><td>30 минут</td></tr>
+    <tr><td>Реклама без разрешения</td><td>2 часа</td></tr>
+    <tr><td>Продолжение спора после замечания</td><td>30 минут</td></tr>
+    <tr><td>Повторное нарушение после мута</td><td>3 часа</td></tr>
+   </tbody>
+  </table></div>
+  <div class="info"><h3>Правило повторного нарушения</h3><p>Если участник продолжает нарушать правила после окончания мута, администрация может увеличить срок или выдать варн.</p></div>
+ </section>
+
+ <section id="warn" class="panel warn">
+  <h2 class="panel-head"><span class="symbol"></span>Варн — предупреждение</h2>
+  <p class="desc">Официальное предупреждение, которое фиксируется администрацией.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Нарушение</th><th>Наказание</th></tr></thead>
+   <tbody>
+    <tr><td>Повторные оскорбления</td><td>1 варн</td></tr>
+    <tr><td>Провокация конфликтов</td><td>1 варн</td></tr>
+    <tr><td>Неоднократное нарушение правил</td><td>1 варн</td></tr>
+    <tr><td>Игнорирование предупреждений администрации</td><td>1 варн</td></tr>
+    <tr><td>Повторная реклама</td><td>1 варн</td></tr>
+    <tr><td>Неуважение к администрации</td><td>1 варн</td></tr>
+    <tr><td>Попытка обхода ограничений</td><td>1–2 варна</td></tr>
+   </tbody>
+  </table></div>
+  <div class="info"><h3>Система накопления варнов</h3><ul>
+   <li>1 варн — официальное предупреждение.</li>
+   <li>2 варна — мут на 6 часов.</li>
+   <li>3 варна — бан на 24 часа.</li>
+   <li>4 варна — бан на 3 дня.</li>
+   <li>5 варнов — бан на 7 дней.</li>
+  </ul></div>
+ </section>
+
+ <section id="ban" class="panel ban">
+  <h2 class="panel-head"><span class="symbol"></span>Бан — блокировка доступа</h2>
+  <p class="desc">Ограничение доступа к чату за серьёзные или систематические нарушения.</p>
+  <div class="table-wrap"><table>
+   <thead><tr><th>Нарушение</th><th>Срок</th></tr></thead>
+   <tbody>
+    <tr><td>Систематический спам</td><td>1 день</td></tr>
+    <tr><td>Массовая реклама</td><td>3 дня</td></tr>
+    <tr><td>Травля участников</td><td>3–7 дней</td></tr>
+    <tr><td>Угрозы участникам</td><td>7 дней</td></tr>
+    <tr><td>Обход предыдущего бана</td><td>7 дней</td></tr>
+    <tr><td>Мошенничество</td><td>Перманентно</td></tr>
+    <tr><td>Распространение личных данных</td><td>Перманентно</td></tr>
+    <tr><td>Серьёзные повторные нарушения</td><td>7–30 дней</td></tr>
+    <tr><td>Намеренный срыв работы чата</td><td>3–7 дней</td></tr>
+   </tbody>
+  </table></div>
+  <div class="info"><h3>Важное положение</h3><p>За особо серьёзное нарушение администрация может выдать бан без предварительного мута или варна.</p></div>
+ </section>
+
+ <div class="info"><h3>Общие положения</h3><ul>
+  <li>Администрация сообщает причину наказания.</li>
+  <li>При повторных нарушениях срок может быть увеличен.</li>
+  <li>Участник может обратиться к администрации для пересмотра решения.</li>
+  <li>Срок наказания отсчитывается с момента его выдачи.</li>
+ </ul><p style="margin-top:12px">Сроки являются внутренним регламентом ТГЧ. Спорные случаи администрация рассматривает индивидуально.</p></div>
+</main>
+<footer>ТГЧ RULES · Только правила, муты, варны и баны</footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const panels=[...document.querySelectorAll('.panel')];
+buttons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  buttons.forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+  panels.forEach(panel=>panel.classList.toggle('show',panel.id===button.dataset.target));
+ });
+});
+</script>
+</body>
+</html>
